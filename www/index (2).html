@@ -1,0 +1,4829 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="obsidian" data-ui-design="modern" data-density="comfortable" data-card-style="elevated">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1017" />
+  <title>Enzo vs Christian — Ajedrez Bo7</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <style>
+
+/* ==========================================================================
+   ENZO vs CHRISTIAN — AJEDREZ BO7 v1.4
+   Sistema de Diseño Multi-Interfaz (6 UI Kits × 6 Densidades × 8 Paletas)
+   ========================================================================== */
+:root {
+  --bg: #0d1017;
+  --bg-elev: #141925;
+  --card: #192030;
+  --card-2: #20293d;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --text: #f3f6fc;
+  --text-muted: #9aa6be;
+  --accent: #6366f1;
+  --accent-2: #8b5cf6;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --danger: #ef4444;
+  --enzo: #ef4444;
+  --christian: #3b82f6;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
+  --glass-bg: rgba(25, 32, 48, 0.72);
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  --font-num: inherit;
+  --font-scale: 1;
+  --pad-main: 16px;
+  --pad-card: 16px;
+  --gap-grid: 11px;
+  --gap-item: 10px;
+  --avatar-sz: 54px;
+  --avatar-sm-sz: 34px;
+  --score-sz: 2.15rem;
+}
+
+/* =========================== 8 PALETAS DE COLOR =========================== */
+[data-theme="ivory"] {
+  --bg: #f3f5f9;
+  --bg-elev: #ffffff;
+  --card: #ffffff;
+  --card-2: #edf1f7;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --text-muted: #526075;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+}
+[data-theme="walnut"] {
+  --bg: #16110d;
+  --bg-elev: #211913;
+  --card: #2a2018;
+  --card-2: #36291e;
+  --border: rgba(245, 222, 179, 0.12);
+  --border-strong: rgba(245, 222, 179, 0.24);
+  --text: #faf3e8;
+  --text-muted: #c7b49b;
+  --accent: #d97706;
+  --accent-2: #b45309;
+  --glass-bg: rgba(42, 32, 24, 0.76);
+}
+[data-theme="emerald"] {
+  --bg: #0a1511;
+  --bg-elev: #10201a;
+  --card: #162b23;
+  --card-2: #1e382e;
+  --border: rgba(167, 243, 208, 0.12);
+  --border-strong: rgba(167, 243, 208, 0.24);
+  --text: #ecfdf5;
+  --text-muted: #98bda9;
+  --accent: #10b981;
+  --accent-2: #059669;
+  --glass-bg: rgba(22, 43, 35, 0.75);
+}
+[data-theme="royal"] {
+  --bg: #090e1c;
+  --bg-elev: #10182e;
+  --card: #15203b;
+  --card-2: #1d2b4e;
+  --border: rgba(250, 204, 21, 0.13);
+  --border-strong: rgba(250, 204, 21, 0.26);
+  --text: #f8fafc;
+  --text-muted: #99a9ca;
+  --accent: #eab308;
+  --accent-2: #ca8a04;
+  --glass-bg: rgba(21, 32, 59, 0.76);
+}
+[data-theme="amoled"] {
+  --bg: #000000;
+  --bg-elev: #08090d;
+  --card: #101218;
+  --card-2: #191c25;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #ffffff;
+  --text-muted: #9199ab;
+  --accent: #6366f1;
+  --accent-2: #8b5cf6;
+  --glass-bg: rgba(16, 18, 24, 0.78);
+}
+[data-theme="nordic"] {
+  --bg: #181e27;
+  --bg-elev: #202834;
+  --card: #26303f;
+  --card-2: #2f3b4d;
+  --border: rgba(216, 222, 233, 0.11);
+  --border-strong: rgba(216, 222, 233, 0.22);
+  --text: #eceff4;
+  --text-muted: #a6b4c8;
+  --accent: #38bdf8;
+  --accent-2: #0ea5e9;
+  --glass-bg: rgba(38, 48, 63, 0.76);
+}
+[data-theme="burgundy"] {
+  --bg: #170d12;
+  --bg-elev: #22131b;
+  --card: #2c1923;
+  --card-2: #39202d;
+  --border: rgba(253, 186, 116, 0.12);
+  --border-strong: rgba(253, 186, 116, 0.24);
+  --text: #fdf2f8;
+  --text-muted: #c9a7b8;
+  --accent: #f43f5e;
+  --accent-2: #e11d48;
+  --glass-bg: rgba(44, 25, 35, 0.76);
+}
+
+/* ==================== 6 MODOS DE LECTURA / DENSIDAD ======================= */
+[data-density="comfortable"] {
+  --pad-main: 16px;
+  --pad-card: 16px;
+  --gap-grid: 11px;
+  --gap-item: 10px;
+  --avatar-sz: 54px;
+  --avatar-sm-sz: 34px;
+  --score-sz: 2.15rem;
+}
+[data-density="compact"] {
+  --pad-main: 12px;
+  --pad-card: 12px;
+  --gap-grid: 8px;
+  --gap-item: 7px;
+  --avatar-sz: 44px;
+  --avatar-sm-sz: 28px;
+  --score-sz: 1.85rem;
+  --font-scale: 0.94;
+}
+[data-density="compact"] .section-title { margin: 13px 2px 7px; }
+[data-density="compact"] .btn-primary { padding: 12px 14px; font-size: 0.92rem; }
+[data-density="compact"] .match-item { padding: 10px 12px; }
+[data-density="compact"] .stat-card { padding: 10px 11px; }
+[data-density="compact"] .mode-tile { padding: 11px; gap: 5px; }
+
+[data-density="ultracompact"] {
+  --pad-main: 10px;
+  --pad-card: 10px;
+  --gap-grid: 6px;
+  --gap-item: 5px;
+  --avatar-sz: 38px;
+  --avatar-sm-sz: 24px;
+  --score-sz: 1.6rem;
+  --font-scale: 0.89;
+  --font-num: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-density="ultracompact"] .section-title { margin: 10px 2px 5px; font-size: 0.73rem; }
+[data-density="ultracompact"] .btn-primary { padding: 10px 12px; font-size: 0.88rem; }
+[data-density="ultracompact"] .match-item { padding: 8px 10px; border-radius: 10px; }
+[data-density="ultracompact"] .match-item-top { margin-bottom: 4px; }
+[data-density="ultracompact"] .stat-card { padding: 8px 10px; border-radius: 10px; }
+[data-density="ultracompact"] .stat-val { font-size: 1.08rem; }
+[data-density="ultracompact"] .mode-tile { padding: 9px 10px; gap: 4px; }
+[data-density="ultracompact"] .hero-card { padding: 12px 12px 10px; margin-bottom: 10px; }
+[data-density="ultracompact"] .hero-viewport { min-height: 136px; }
+[data-density="ultracompact"] .prop-bar { margin: 8px 0 8px; height: 7px; }
+
+[data-density="clear"] {
+  --pad-main: 15px;
+  --pad-card: 15px;
+  --gap-grid: 10px;
+  --gap-item: 10px;
+  --avatar-sz: 52px;
+  --avatar-sm-sz: 34px;
+  --score-sz: 2.3rem;
+  --font-scale: 1.06;
+}
+[data-density="clear"] .card,
+[data-density="clear"] .stat-card,
+[data-density="clear"] .match-item,
+[data-density="clear"] .mode-tile {
+  border-color: var(--border-strong);
+}
+[data-density="clear"] .brand-sub,
+[data-density="clear"] .stat-label,
+[data-density="clear"] .stat-sub,
+[data-density="clear"] .mode-white-info,
+[data-density="clear"] .h2h-total {
+  color: color-mix(in srgb, var(--text) 74%, var(--text-muted));
+}
+
+[data-density="tactical"] {
+  --pad-main: 12px;
+  --pad-card: 12px;
+  --gap-grid: 8px;
+  --gap-item: 7px;
+  --avatar-sz: 46px;
+  --avatar-sm-sz: 28px;
+  --score-sz: 1.95rem;
+  --font-scale: 0.95;
+  --font-num: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-density="tactical"] .section-title { letter-spacing: 0.12em; font-size: 0.72rem; }
+[data-density="tactical"] .badge,
+[data-density="tactical"] .mode-pill { font-family: var(--font-num); letter-spacing: 0.02em; }
+
+[data-density="zen"] {
+  --pad-main: 14px;
+  --pad-card: 14px;
+  --gap-grid: 10px;
+  --gap-item: 8px;
+  --avatar-sz: 48px;
+  --avatar-sm-sz: 30px;
+  --score-sz: 2.05rem;
+  --font-scale: 0.98;
+}
+[data-density="zen"] .brand-sub,
+[data-density="zen"] .mode-pill,
+[data-density="zen"] .h2h-total { display: none; }
+[data-density="zen"] .card,
+[data-density="zen"] .stat-card,
+[data-density="zen"] .match-item,
+[data-density="zen"] .mode-tile { box-shadow: none; }
+
+/* ============== 6 DISEÑOS DE INTERFAZ COMPLETOS (CAMBIAN DE RAÍZ) ========= */
+
+/* 1. Moderno Android (default) — ya definido arriba */
+
+/* 2. Grandmaster Club (Editorial clásico de lujo con serif y oro) */
+[data-ui-design="grandmaster"] {
+  --font-display: Georgia, "Times New Roman", Cambria, serif;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+[data-ui-design="grandmaster"] .topbar {
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border));
+}
+[data-ui-design="grandmaster"] .brand-badge {
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--gold) 24%, transparent);
+}
+[data-ui-design="grandmaster"] .brand-title,
+[data-ui-design="grandmaster"] .h2h-score,
+[data-ui-design="grandmaster"] .sheet-title,
+[data-ui-design="grandmaster"] .stat-val,
+[data-ui-design="grandmaster"] .mode-name {
+  font-family: var(--font-display);
+}
+[data-ui-design="grandmaster"] .hero-card {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 8%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--bg) 70%, transparent), var(--shadow);
+}
+[data-ui-design="grandmaster"] .card,
+[data-ui-design="grandmaster"] .mode-tile,
+[data-ui-design="grandmaster"] .stat-card,
+[data-ui-design="grandmaster"] .match-item {
+  border: 1px solid color-mix(in srgb, var(--gold) 22%, var(--border));
+}
+[data-ui-design="grandmaster"] .btn-primary {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  border: 1px solid rgba(254, 243, 199, 0.35);
+  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.32);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+}
+[data-ui-design="grandmaster"] .nav-tab.active {
+  color: var(--gold);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* 3. Broadcast FIDE / ESPN (Marcador deportivo televisivo + Dock flotante) */
+[data-ui-design="broadcast"] {
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-num: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[data-ui-design="broadcast"] .topbar {
+  background: var(--bg-elev);
+  border-bottom: 2px solid var(--accent);
+}
+[data-ui-design="broadcast"] .brand-badge {
+  border-radius: 8px;
+  transform: skewX(-8deg);
+}
+[data-ui-design="broadcast"] .hero-card {
+  border-left: 4px solid var(--enzo);
+  border-right: 4px solid var(--christian);
+  background: var(--card);
+}
+[data-ui-design="broadcast"] .h2h-score {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-family: var(--font-num);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
+}
+[data-ui-design="broadcast"] .mode-tile {
+  border-left: 3px solid var(--accent);
+}
+[data-ui-design="broadcast"] .match-item {
+  border-left: 4px solid var(--border-strong);
+}
+[data-ui-design="broadcast"] .match-item[data-winner="enzo"] { border-left-color: var(--enzo); }
+[data-ui-design="broadcast"] .match-item[data-winner="christian"] { border-left-color: var(--christian); }
+[data-ui-design="broadcast"] .bottom-nav {
+  background: transparent;
+  border-top: none;
+  backdrop-filter: none;
+  padding: 0 18px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+[data-ui-design="broadcast"] .bottom-nav-inner {
+  background: color-mix(in srgb, var(--card-2) 94%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+[data-ui-design="broadcast"] .nav-tab { border-radius: 999px; padding: 7px 6px; }
+[data-ui-design="broadcast"] .nav-tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* 4. Swiss Pro (Diseño tipográfico suizo: grilla nítida, 0 sombras, ultra legible) */
+[data-ui-design="swiss"] {
+  --radius: 4px;
+  --radius-sm: 3px;
+  --shadow: none;
+  --shadow-sm: none;
+}
+[data-ui-design="swiss"] .topbar {
+  border-bottom: 2px solid var(--text);
+  background: var(--bg);
+  backdrop-filter: none;
+}
+[data-ui-design="swiss"] .brand-badge {
+  border-radius: 3px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+}
+[data-ui-design="swiss"] .hero-card,
+[data-ui-design="swiss"] .card,
+[data-ui-design="swiss"] .mode-tile,
+[data-ui-design="swiss"] .stat-card,
+[data-ui-design="swiss"] .match-item,
+[data-ui-design="swiss"] .ongoing-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+[data-ui-design="swiss"] .btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.86rem;
+}
+[data-ui-design="swiss"] .chip,
+[data-ui-design="swiss"] .badge,
+[data-ui-design="swiss"] .mode-pill,
+[data-ui-design="swiss"] .sync-pill,
+[data-ui-design="swiss"] .hero-mode-chip {
+  border-radius: 3px;
+}
+[data-ui-design="swiss"] .section-title {
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 5px;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+[data-ui-design="swiss"] .bottom-nav {
+  border-top: 2px solid var(--text);
+  background: var(--bg);
+}
+[data-ui-design="swiss"] .nav-tab.active {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 3px;
+}
+
+/* 5. Neo-Táctico (Glassmorphism translúcido + acentos luminosos + dock flotante) */
+[data-ui-design="neotactical"] {
+  --radius: 20px;
+  --radius-sm: 14px;
+}
+[data-ui-design="neotactical"] .hero-card,
+[data-ui-design="neotactical"] .card,
+[data-ui-design="neotactical"] .mode-tile,
+[data-ui-design="neotactical"] .stat-card,
+[data-ui-design="neotactical"] .match-item {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  box-shadow: 0 8px 30px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.09);
+}
+[data-ui-design="neotactical"] .hero-card {
+  box-shadow: 0 0 36px color-mix(in srgb, var(--accent) 22%, transparent), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+[data-ui-design="neotactical"] .bottom-nav {
+  background: transparent;
+  border-top: none;
+  padding: 0 16px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+[data-ui-design="neotactical"] .bottom-nav-inner {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  border-radius: 22px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+[data-ui-design="neotactical"] .nav-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* 6. Bento Minimal (Superficies suaves, bordes ultra-redondeados, armonía moderna) */
+[data-ui-design="bento"] {
+  --radius: 26px;
+  --radius-sm: 16px;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+[data-ui-design="bento"] .topbar {
+  border-bottom: none;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+[data-ui-design="bento"] .brand-badge {
+  border-radius: 50%;
+}
+[data-ui-design="bento"] .hero-card,
+[data-ui-design="bento"] .card,
+[data-ui-design="bento"] .mode-tile,
+[data-ui-design="bento"] .stat-card,
+[data-ui-design="bento"] .match-item {
+  border: 1px solid transparent;
+  background: var(--card);
+}
+[data-ui-design="bento"] .btn-primary {
+  border-radius: 999px;
+}
+[data-ui-design="bento"] .bottom-nav {
+  background: transparent;
+  border-top: none;
+  padding: 0 28px calc(14px + env(safe-area-inset-bottom, 0px));
+}
+[data-ui-design="bento"] .bottom-nav-inner {
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.28);
+}
+[data-ui-design="bento"] .nav-tab { border-radius: 999px; }
+
+/* Card style overrides (only when user picks glass or outlined explicitly) */
+[data-card-style="glass"] .card,
+[data-card-style="glass"] .hero-card,
+[data-card-style="glass"] .mode-tile,
+[data-card-style="glass"] .stat-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+[data-card-style="outlined"] .card,
+[data-card-style="outlined"] .hero-card,
+[data-card-style="outlined"] .mode-tile,
+[data-card-style="outlined"] .stat-card {
+  box-shadow: none;
+  border-color: var(--border-strong);
+}
+
+/* =============================== BASE LAYOUT ============================== */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.44;
+  overscroll-behavior-y: contain;
+  min-height: 100%;
+}
+
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-badge {
+  width: 40px; height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid; place-items: center;
+  font-size: 22px; color: #fff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 42%, transparent);
+  flex-shrink: 0;
+}
+.brand-text { min-width: 0; }
+.brand-title { font-weight: 800; font-size: 1.04rem; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 1px; }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.75rem; font-weight: 600;
+  cursor: pointer;
+}
+.sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+.sync-pill.ok .sync-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.sync-pill.syncing .sync-dot { background: var(--gold); animation: pulse 1s infinite; }
+.sync-pill.pending .sync-dot { background: var(--gold); }
+.sync-pill.err .sync-dot { background: var(--danger); }
+
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn svg { width: 20px; height: 20px; display: block; }
+
+main {
+  padding: var(--pad-main) var(--pad-main) 24px;
+  min-height: calc(100vh - 150px);
+}
+.section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 18px 2px 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.section-title:first-child { margin-top: 4px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad-card);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+/* ================= CARRUSEL DUAL-LAYER FLUIDO Y TRANQUILO ================= */
+.hero-card {
+  position: relative;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--card-2) 92%, var(--accent) 8%), var(--card));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: var(--pad-card);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.hero-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.hero-mode-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--card-2));
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  font-size: 0.78rem; font-weight: 700; color: var(--text);
+  transition: opacity 0.3s ease;
+}
+.hero-nav-btns { display: flex; gap: 6px; }
+.hero-mini-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--card-2);
+  color: var(--text-muted); display: grid; place-items: center;
+  cursor: pointer; font-size: 14px;
+}
+.hero-viewport {
+  position: relative;
+  min-height: 158px;
+  perspective: 1100px;
+  overflow: hidden;
+}
+.hero-slide {
+  width: 100%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.hero-slide.leaving {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Transiciones calmas y suaves (entrada + salida sincronizadas) */
+@keyframes sInNext   { from { opacity: 0; transform: translateX(48%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes sOutNext  { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-48%); } }
+@keyframes sInPrev   { from { opacity: 0; transform: translateX(-48%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes sOutPrev  { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(48%); } }
+
+@keyframes fIn       { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fOut      { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-6px); } }
+
+@keyframes flIn      { from { opacity: 0; transform: rotateY(-55deg) scale(0.94); } to { opacity: 1; transform: rotateY(0) scale(1); } }
+@keyframes flOut     { from { opacity: 1; transform: rotateY(0) scale(1); } to { opacity: 0; transform: rotateY(55deg) scale(0.94); } }
+
+@keyframes zIn       { from { opacity: 0; transform: scale(0.91); } to { opacity: 1; transform: scale(1); } }
+@keyframes zOut      { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
+
+@keyframes cbIn      { from { opacity: 0; transform: translateY(28px) rotateX(28deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+@keyframes cbOut     { from { opacity: 1; transform: translateY(0) rotateX(0); } to { opacity: 0; transform: translateY(-28px) rotateX(-28deg); } }
+
+.c-in-slide-next  { animation: sInNext  0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.c-out-slide-next { animation: sOutNext 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.c-in-slide-prev  { animation: sInPrev  0.72s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.c-out-slide-prev { animation: sOutPrev 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.c-in-fade        { animation: fIn  0.85s ease-in-out both; }
+.c-out-fade       { animation: fOut 0.72s ease-in-out both; }
+
+.c-in-flip        { animation: flIn  0.82s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.c-out-flip       { animation: flOut 0.68s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.c-in-zoom        { animation: zIn  0.76s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.c-out-zoom       { animation: zOut 0.64s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.c-in-cube        { animation: cbIn  0.78s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.c-out-cube       { animation: cbOut 0.66s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.h2h-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.h2h-player { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.avatar {
+  width: var(--avatar-sz); height: var(--avatar-sz);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 1.2rem; color: #fff;
+  border: 3px solid transparent;
+  background-size: cover; background-position: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-sm { width: var(--avatar-sm-sz); height: var(--avatar-sm-sz); font-size: 0.82rem; border-width: 2px; }
+.avatar-lg { width: 72px; height: 72px; font-size: 1.65rem; border-width: 3px; }
+
+.h2h-name { font-weight: 700; font-size: 0.9rem; }
+.h2h-score-wrap { text-align: center; }
+.h2h-score {
+  font-size: var(--score-sz);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.h2h-sep { opacity: 0.35; font-size: 1.35rem; }
+.h2h-total { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+.prop-bar {
+  height: 9px; border-radius: 999px;
+  background: var(--card-2);
+  overflow: hidden;
+  display: flex;
+  margin: 13px 0 11px;
+  border: 1px solid var(--border);
+}
+.prop-enzo, .prop-christian { height: 100%; transition: width 0.55s ease; }
+
+.vigente-row {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font-size: 0.81rem; font-weight: 600; color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  border: 1px solid var(--border);
+  width: fit-content;
+  margin: 0 auto;
+}
+.carousel-dots {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin-top: 12px;
+}
+.c-dot {
+  width: 7px; height: 7px; border-radius: 999px;
+  background: var(--border-strong);
+  border: none; padding: 0; cursor: pointer;
+  transition: all 0.28s ease;
+}
+.c-dot.active { width: 22px; background: var(--accent); }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  font-size: 0.96rem; font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 36%, transparent);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.btn-primary:active { transform: scale(0.98); filter: brightness(0.95); }
+
+.btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--card-2);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.86rem; font-weight: 700;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn-secondary:active { transform: scale(0.97); }
+
+.btn-editor-subtle {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.83rem; font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.btn-editor-subtle:active { background: var(--card-2); }
+
+/* Ongoing matches */
+.ongoing-card {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 12%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--border));
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  margin-bottom: var(--gap-item);
+  box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer;
+}
+.ongoing-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.7rem; font-weight: 700; color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  padding: 3px 8px; border-radius: 999px;
+}
+
+/* Modes Grid */
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-grid);
+}
+.mode-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 7px;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.mode-tile:active { transform: scale(0.97); }
+.mode-tile.is-ongoing { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+.mode-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mode-name { font-weight: 800; font-size: 1rem; }
+.mode-pill {
+  font-size: 0.71rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px;
+  background: var(--card-2); color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.mode-white-info { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+.mode-record { font-size: 0.8rem; font-weight: 700; display: flex; gap: 6px; align-items: center; font-family: var(--font-num); }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.bottom-nav-inner {
+  max-width: 560px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.nav-tab {
+  border: none; background: transparent;
+  color: var(--text-muted);
+  padding: 8px 6px 6px;
+  border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 0.74rem; font-weight: 700;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.nav-tab svg { width: 22px; height: 22px; }
+.nav-tab.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+/* Filters */
+.filter-row {
+  display: flex; gap: 8px; flex-wrap: nowrap;
+  overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.8rem; font-weight: 700;
+  cursor: pointer;
+}
+.chip.star-chip { padding: 7px 12px; font-size: 0.92rem; }
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.select-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+}
+select, input[type="text"], input[type="number"], input[type="datetime-local"], input[type="url"], input[type="password"] {
+  width: 100%;
+  background: var(--card-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  outline: none;
+}
+select:focus, input:focus { border-color: var(--accent); }
+
+/* History item */
+.match-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: var(--gap-item);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.match-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.match-item-score { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.71rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px;
+  background: var(--card-2); color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.badge-gold { background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
+
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-grid); margin-bottom: 12px; }
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-card.clickable { cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease; }
+.stat-card.clickable:active { transform: scale(0.97); border-color: var(--accent); }
+.stat-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+.stat-val { font-size: 1.24rem; font-weight: 800; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
+
+.champ-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--card-2); border: 1px solid var(--border);
+  margin-bottom: 8px; cursor: pointer;
+}
+.champ-row:active { border-color: var(--accent); }
+
+/* Segmented choice cards (¿Cómo ganó? / Motivo de tablas) */
+.reason-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+.reason-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+.reason-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--card-2);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 0.82rem; font-weight: 800;
+  transition: all 0.16s ease;
+}
+.reason-btn .r-ico { font-size: 1.25rem; line-height: 1; }
+.reason-btn.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--card-2));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.reason-btn.draw-opt { padding: 10px 8px; flex-direction: row; font-size: 0.8rem; }
+
+/* Full-screen / Sheet Overlays */
+.overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+  display: none; align-items: flex-end; justify-content: center;
+}
+.overlay.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 560px;
+  max-height: 92vh; overflow-y: auto;
+  background: var(--bg-elev);
+  border-top-left-radius: 24px; border-top-right-radius: 24px;
+  border-top: 1px solid var(--border-strong);
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -14px 40px rgba(0,0,0,0.45);
+  animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+.sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 14px; }
+.sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.sheet-title { font-size: 1.12rem; font-weight: 800; }
+
+/* Victory Pop-up Modal (Centrado y épico al terminar una serie) */
+.victory-overlay {
+  position: fixed; inset: 0; z-index: 120;
+  background: rgba(5, 8, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.victory-overlay.open { display: flex; }
+.victory-modal {
+  position: relative;
+  width: 100%; max-width: 400px;
+  background: linear-gradient(165deg, var(--card-2), var(--bg-elev));
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: 26px 20px 20px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  animation: popVictory 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+}
+@keyframes popVictory { from { opacity: 0; transform: scale(0.84) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.victory-glow {
+  position: absolute; top: -50px; left: 50%; transform: translateX(-50%);
+  width: 220px; height: 140px; border-radius: 50%;
+  filter: blur(42px); opacity: 0.35; pointer-events: none;
+}
+.victory-crown { font-size: 2rem; margin-bottom: 6px; animation: crownFloat 2.2s ease-in-out infinite; }
+@keyframes crownFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.victory-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 18px; }
+.victory-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+
+.full-screen-modal {
+  position: fixed; inset: 0; z-index: 70;
+  background: var(--bg);
+  display: none; flex-direction: column;
+  overflow-y: auto;
+}
+.full-screen-modal.open { display: flex; }
+
+/* Live Match Bo7 */
+.bo7-pills {
+  display: flex; flex-wrap: wrap; gap: 7px; justify-content: center;
+  margin: 12px 0;
+}
+.g-pill {
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--card-2);
+  display: grid; place-items: center;
+  font-size: 0.8rem; font-weight: 800; color: var(--text-muted);
+}
+.g-pill.current { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent); color: var(--text); }
+.g-pill.tb { border-style: dashed; }
+
+.live-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.live-btn {
+  border: none; border-radius: var(--radius);
+  padding: 16px 12px; color: #fff; font-weight: 800; font-size: 0.96rem;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: var(--shadow-sm);
+}
+.live-btn:active { transform: scale(0.97); }
+.live-btn-draw {
+  grid-column: 1 / -1;
+  background: var(--card-2); color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding: 13px;
+}
+
+.stakes-banner {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 18%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem; font-weight: 700; color: var(--gold);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.collapse-toggle {
+  width: 100%;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.86rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.collapse-body {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--card-2) 60%, transparent);
+  border: 1px solid var(--border);
+}
+.collapse-body.open { display: block; }
+
+.heatmap-wrap { overflow-x: auto; padding-bottom: 6px; }
+.heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px; width: max-content; }
+.hm-cell { width: 11px; height: 11px; border-radius: 3px; background: var(--card-2); }
+.hm-1 { background: color-mix(in srgb, var(--accent) 32%, var(--card-2)); }
+.hm-2 { background: color-mix(in srgb, var(--accent) 58%, var(--card-2)); }
+.hm-3 { background: color-mix(in srgb, var(--accent) 82%, var(--card-2)); }
+.hm-4 { background: var(--accent); }
+
+/* Visual options grid in Settings */
+.option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.opt-tile {
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.8rem; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+.opt-tile.col { flex-direction: column; align-items: flex-start; gap: 3px; }
+.opt-desc { font-size: 0.69rem; font-weight: 500; color: var(--text-muted); line-height: 1.25; }
+.opt-tile.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--card-2));
+}
+.swatch { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); flex-shrink: 0; }
+
+.toast {
+  position: fixed;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  left: 50%; transform: translateX(-50%) translateY(20px);
+  z-index: 200;
+  background: var(--text); color: var(--bg);
+  padding: 10px 16px; border-radius: 999px;
+  font-size: 0.84rem; font-weight: 700;
+  opacity: 0; pointer-events: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.empty-state {
+  text-align: center; padding: 26px 16px; color: var(--text-muted);
+  font-size: 0.88rem;
+}
+.field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin: 10px 0 5px; }
+.time-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* ==================== ESTRELLAS ANUALES (ESCUDO MUNDIALISTA) ============== */
+.avatar-crest {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+.star-arc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 5px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 5px rgba(245, 158, 11, 0.45));
+}
+.star-arc.sm {
+  margin-bottom: 3px;
+}
+.star-arc.lg {
+  margin-bottom: 8px;
+  filter: drop-shadow(0 3px 9px rgba(245, 158, 11, 0.6));
+}
+.star-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 0;
+}
+.star-row + .star-row {
+  margin-top: -1px;
+}
+.crest-star {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.crest-star.new-star-pulse {
+  animation: starShinePulse 1.8s ease-in-out infinite;
+}
+@keyframes starShinePulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.65)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 12px rgba(253, 224, 71, 1)); transform: scale(1.16); }
+}
+.star-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #78350f, #b45309, #f59e0b);
+  border: 1px solid rgba(254, 240, 138, 0.7);
+  color: #fffbeb;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+.h2h-player {
+  align-self: end;
+}
+.hero-viewport {
+  min-height: 174px;
+  padding-top: 6px;
+}
+[data-density="ultracompact"] .hero-viewport {
+  min-height: 146px;
+}
+
+/* ==================== POP-UP ÉPICO DE ESTRELLA ANUAL ====================== */
+.annual-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: radial-gradient(circle at 50% 30%, rgba(30, 22, 8, 0.94), rgba(5, 7, 14, 0.97));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+.annual-overlay.open {
+  display: flex;
+}
+.annual-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--gold) 14%, var(--card-2)), var(--bg-elev) 62%);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  border-radius: 28px;
+  padding: 28px 20px 22px;
+  text-align: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 60px rgba(245, 158, 11, 0.22);
+  animation: annualPopIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+}
+@keyframes annualPopIn {
+  0% { opacity: 0; transform: scale(0.78) translateY(30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.annual-rays {
+  position: absolute;
+  top: -110px;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(251, 191, 36, 0.14) 0deg 12deg,
+    transparent 12deg 30deg
+  );
+  border-radius: 50%;
+  mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 68%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 68%);
+  animation: spinRays 22s linear infinite;
+  pointer-events: none;
+}
+@keyframes spinRays {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.annual-hero-star-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  z-index: 2;
+}
+.annual-burst-ring {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid rgba(253, 224, 71, 0.75);
+  animation: burstRing 1.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes burstRing {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+.annual-hero-star {
+  animation: heroStarDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.85));
+}
+@keyframes heroStarDrop {
+  0% { opacity: 0; transform: translateY(-38px) scale(0.35) rotate(-40deg); }
+  65% { opacity: 1; transform: translateY(4px) scale(1.14) rotate(8deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.annual-year-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(180, 83, 9, 0.25));
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  color: #fde68a;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+}
+.annual-title {
+  font-size: 1.52rem;
+  font-weight: 900;
+  font-family: var(--font-display);
+  margin: 6px 0 3px;
+  position: relative;
+  z-index: 2;
+}
+.annual-sub {
+  font-size: 0.84rem;
+  color: #fde68a;
+  font-weight: 700;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
+}
+.annual-breakdown {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(251, 191, 36, 0.24);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+.annual-modes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.annual-mode-chip {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.annual-btn-gold {
+  width: 100%;
+  border: 1px solid rgba(254, 240, 138, 0.6);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #1c1002;
+  background: linear-gradient(135deg, #fde047, #f59e0b, #d97706);
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.42);
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+.annual-btn-gold:active { transform: scale(0.98); }
+
+
+
+
+  </style>
+</head>
+<body>
+  <!-- Definiciones SVG compartidas para las Estrellas Doradas de Campeón Anual -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldStarMain" x1="15%" y1="5%" x2="85%" y2="95%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="32%" stop-color="#fde047"/>
+        <stop offset="68%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+      <linearGradient id="goldStarFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#fde047" stop-opacity="0.05"/>
+      </linearGradient>
+      <linearGradient id="goldStarFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#92400e" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#78350f" stop-opacity="0.65"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">♞</div>
+        <div class="brand-text">
+          <div class="brand-title">Enzo vs Christian</div>
+          <div class="brand-sub">Ajedrez · Mejor de 7</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="syncPill" class="sync-pill" onclick="manualSync()" title="Sincronizar con Google Drive">
+          <span class="sync-dot"></span>
+          <span id="syncText">Local</span>
+        </button>
+        <button class="icon-btn" onclick="openSettings()" aria-label="Ajustes" title="Ajustes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainView"></main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <div class="bottom-nav-inner">
+        <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Inicio</span>
+        </button>
+        <button class="nav-tab" data-tab="history" onclick="switchTab('history')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>Historial</span>
+        </button>
+        <button class="nav-tab" data-tab="stats" onclick="switchTab('stats')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Estadísticas</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="liveScreen" class="full-screen-modal"></div>
+  <div id="settingsScreen" class="full-screen-modal"></div>
+  <div id="detailScreen" class="full-screen-modal"></div>
+
+  <div id="sheetOverlay" class="overlay" onclick="if(event.target===this) closeSheet()">
+    <div id="sheetBox" class="sheet"></div>
+  </div>
+
+  <!-- Pop-up épico de fin de enfrentamiento -->
+  <div id="victoryOverlay" class="victory-overlay">
+    <div id="victoryModal" class="victory-modal"></div>
+  </div>
+
+  <!-- Pop-up épico de Estrella Anual -->
+  <div id="annualOverlay" class="annual-overlay">
+    <div id="annualModal" class="annual-modal"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+
+'use strict';
+
+// ============================================================================
+// 1. CONSTANTES, ESTADO Y PERSISTENCIA PARA 100 AÑOS (IndexedDB + Drive)
+// ============================================================================
+const SCHEMA_VERSION = 2;
+const IDB_NAME = 'EnzoChristianChessBo7_DB';
+const IDB_VERSION = 1;
+const IDB_STORE = 'kv';
+const LS_FALLBACK_KEY = 'eccb7_meta_mirror_v2';
+const LS_PREFS_KEY = 'eccb7_prefs_v2';
+
+// Sin modos por defecto: el usuario crea exactamente los suyos
+const DEFAULT_MODES = [];
+
+const DEFAULT_PREFS = {
+  uiDesign: 'modern',
+  density: 'comfortable',
+  theme: 'obsidian',
+  bgEffect: 'chess-pieces',
+  cardStyle: 'elevated',
+  carouselAnim: 'slide',
+  carouselSpeed: 6000,
+  driveUrl: '',
+  driveToken: '',
+  announcedStarYears: []
+};
+
+let dbState = {
+  schemaVersion: SCHEMA_VERSION,
+  modes: [],
+  profiles: {
+    enzo: { name: 'Enzo', color: '#ef4444', updatedAt: 0 },
+    christian: { name: 'Christian', color: '#3b82f6', updatedAt: 0 }
+  },
+  avatars: {
+    enzo: { data: '', updatedAt: 0 },
+    christian: { data: '', updatedAt: 0 }
+  },
+  matches: [],
+  lastSyncAt: 0,
+  dirtyMatchIds: [],
+  dirtyMeta: false,
+  dirtyAvatars: false
+};
+
+let prefs = { ...DEFAULT_PREFS };
+let activeTab = 'home';
+let activeLiveMatchId = null;
+let activeDetailMatchId = null;
+let carouselIndex = 0;
+let carouselTimer = null;
+let carouselDirection = 'next';
+let carouselCleanupTimer = null;
+let editorUnlockedUntil = 0;
+let editorCountdownTimer = null;
+let syncTimer = null;
+let syncInFlight = false;
+let syncQueued = false;
+let savingGameLock = false;
+let idbWriteQueue = Promise.resolve();
+let currentAnnualPopupState = null;
+let stateRevision = 1;
+let statsMemo = { key: '', data: null };
+
+let histFilter = { mode: 'all', year: 'all', month: 'all', starredOnly: false, page: 1 };
+let statsFilter = { mode: 'all', year: 'all', month: 'all', heatmapYear: new Date().getFullYear() };
+
+// ============================================================================
+// UTILIDADES DE FECHA LOCAL Y CRONOLOGÍA EXACTA
+// ============================================================================
+function pad2(n) { return String(n).padStart(2, '0'); }
+function toLocalDateStr(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+function toLocalDatetimeInput(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function formatShortDate(ts) {
+  const d = new Date(ts);
+  return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+}
+function formatDateTime(ts) {
+  const d = new Date(ts);
+  return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+/** Timestamp cronológico real del enfrentamiento (respeta ediciones de fecha de partidas) */
+function getMatchChronoTs(m) {
+  if (!m) return 0;
+  const games = m.games || [];
+  if (games.length) {
+    let maxG = 0;
+    for (const g of games) {
+      const t = Number(g.timestamp || 0);
+      if (t > maxG) maxG = t;
+    }
+    if (maxG > 0) return maxG;
+  }
+  return Number(m.finishedAt || m.createdAt || 0);
+}
+function getMatchDateStr(m) {
+  const ts = getMatchChronoTs(m);
+  if (ts > 0) return toLocalDateStr(ts);
+  return m.createdLocalDate || toLocalDateStr(Date.now());
+}
+function getMatchShardYear(m) {
+  if (m && typeof m.createdLocalDate === 'string' && /^\d{4}/.test(m.createdLocalDate)) {
+    return m.createdLocalDate.slice(0, 4);
+  }
+  const ts = Number(m && (m.createdAt || m.updatedAt)) || Date.now();
+  return String(new Date(ts).getUTCFullYear());
+}
+function normalizeMatch(m) {
+  if (!m || typeof m !== 'object') return m;
+  if (!Array.isArray(m.games)) m.games = [];
+  if (!m.createdAt) m.createdAt = Date.now();
+  if (!m.createdLocalDate || !/^\d{4}-\d{2}-\d{2}$/.test(m.createdLocalDate)) {
+    m.createdLocalDate = toLocalDateStr(m.createdAt);
+  }
+  if (!m.updatedAt) m.updatedAt = m.createdAt;
+  return evaluateMatchStatus(m);
+}
+function uid(prefix) {
+  const rand = Math.random().toString(36).slice(2, 9);
+  return `${prefix}_${Date.now().toString(36)}_${rand}`;
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2700);
+}
+
+// ============================================================================
+// INDEXEDDB STORAGE
+// ============================================================================
+function openIDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('NO_IDB'));
+    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGet(key) {
+  const db = await openIDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSet(key, val) {
+  const db = await openIDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(val, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(LS_PREFS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      prefs = {
+        ...DEFAULT_PREFS,
+        ...parsed,
+        announcedStarYears: Array.isArray(parsed.announcedStarYears) ? parsed.announcedStarYears : []
+      };
+    }
+  } catch (_) {}
+  applyVisualPrefs();
+}
+
+function savePrefs() {
+  try { localStorage.setItem(LS_PREFS_KEY, JSON.stringify(prefs)); } catch (_) {}
+  applyVisualPrefs();
+}
+
+async function loadLocalDB() {
+  let loaded = null;
+  let savedAvatars = null;
+  try {
+    const primary = await idbGet('main_db');
+    const backup = await idbGet('main_db_prev');
+    savedAvatars = await idbGet('avatars_db');
+    if (primary && Array.isArray(primary.matches)) {
+      loaded = primary;
+      // Si por algún fallo el backup tuviera más registros que el primario, fusionar ambos sin pérdida
+      if (backup && Array.isArray(backup.matches) && backup.matches.length > primary.matches.length) {
+        loaded = primary;
+        dbState.matches = primary.matches.map(normalizeMatch);
+        mergeRemoteIntoLocal(backup);
+      }
+    } else if (backup && Array.isArray(backup.matches)) {
+      loaded = backup;
+    }
+  } catch (err) {
+    console.warn('IDB load warning:', err);
+  }
+
+  if (!loaded) {
+    try {
+      const mirror = localStorage.getItem(LS_FALLBACK_KEY);
+      if (mirror) {
+        const parsed = JSON.parse(mirror);
+        if (parsed && Array.isArray(parsed.matches)) loaded = parsed;
+      }
+    } catch (_) {}
+  }
+
+  if (loaded) {
+    dbState = {
+      ...dbState,
+      ...loaded,
+      modes: Array.isArray(loaded.modes) ? loaded.modes : [],
+      profiles: { ...dbState.profiles, ...(loaded.profiles || {}) },
+      avatars: savedAvatars || loaded.avatars || dbState.avatars,
+      matches: (loaded.matches || []).map(normalizeMatch),
+      dirtyMatchIds: Array.isArray(loaded.dirtyMatchIds) ? loaded.dirtyMatchIds : [],
+      dirtyMeta: Boolean(loaded.dirtyMeta),
+      dirtyAvatars: Boolean(loaded.dirtyAvatars)
+    };
+  }
+  applyProfileColors();
+}
+
+async function persistLocalDB(opts = {}) {
+  stateRevision++;
+  statsMemo.key = '';
+  if (opts.matchId) {
+    if (!dbState.dirtyMatchIds.includes(opts.matchId)) dbState.dirtyMatchIds.push(opts.matchId);
+  }
+  if (opts.meta) dbState.dirtyMeta = true;
+  if (opts.avatars) dbState.dirtyAvatars = true;
+
+  // Snapshot inmutable profundo para evitar escrituras fuera de orden en IndexedDB
+  const mainPayload = JSON.parse(JSON.stringify({
+    schemaVersion: SCHEMA_VERSION,
+    modes: dbState.modes,
+    profiles: dbState.profiles,
+    matches: dbState.matches,
+    lastSyncAt: dbState.lastSyncAt,
+    dirtyMatchIds: dbState.dirtyMatchIds,
+    dirtyMeta: dbState.dirtyMeta,
+    dirtyAvatars: dbState.dirtyAvatars
+  }));
+  const avatarsSnapshot = (opts.avatars || opts.forceAvatars)
+    ? JSON.parse(JSON.stringify(dbState.avatars))
+    : null;
+
+  // Cola secuencial estricta + doble slot (main_db + main_db_prev) para protección ante corte de energía
+  idbWriteQueue = idbWriteQueue.then(async () => {
+    try {
+      const prev = await idbGet('main_db').catch(() => null);
+      if (prev && Array.isArray(prev.matches)) {
+        await idbSet('main_db_prev', prev);
+      }
+      await idbSet('main_db', mainPayload);
+      if (avatarsSnapshot) {
+        await idbSet('avatars_db', avatarsSnapshot);
+      }
+    } catch (err) {
+      console.error('IDB write error:', err);
+    }
+    try {
+      if (mainPayload.matches.length < 1500) {
+        localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(mainPayload));
+      }
+    } catch (_) {}
+  });
+  await idbWriteQueue;
+
+  updateSyncPill();
+  if (!opts.skipSync && prefs.driveUrl) {
+    scheduleSync();
+  }
+}
+
+// ============================================================================
+// MOTOR DE FUSIÓN DETERMINÍSTICA (CRDT UNION MERGE — CERO PÉRDIDAS)
+// ============================================================================
+function mergeGames(localGames, remoteGames) {
+  const map = new Map();
+  (localGames || []).forEach(g => { if (g && g.id) map.set(g.id, g); });
+  (remoteGames || []).forEach(g => {
+    if (!g || !g.id) return;
+    const prev = map.get(g.id);
+    if (!prev || Number(g.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
+      map.set(g.id, { ...(prev || {}), ...g });
+    }
+  });
+  return Array.from(map.values()).sort((a, b) => (a.order - b.order) || (a.timestamp - b.timestamp));
+}
+
+function mergeMatch(localM, remoteM) {
+  if (!localM) return remoteM;
+  if (!remoteM) return localM;
+  const lUp = Number(localM.updatedAt || 0);
+  const rUp = Number(remoteM.updatedAt || 0);
+  const newer = rUp >= lUp ? remoteM : localM;
+  const older = rUp >= lUp ? localM : remoteM;
+  const games = mergeGames(localM.games, remoteM.games);
+  const merged = { ...older, ...newer, games, updatedAt: Math.max(lUp, rUp) };
+  return normalizeMatch(merged);
+}
+
+function mergeRemoteIntoLocal(remote) {
+  if (!remote || typeof remote !== 'object') return;
+  if (Array.isArray(remote.modes)) {
+    const mMap = new Map();
+    dbState.modes.forEach(m => mMap.set(m.id, m));
+    remote.modes.forEach(m => {
+      if (!m || !m.id) return;
+      const prev = mMap.get(m.id);
+      if (!prev || Number(m.updatedAt || 0) >= Number(prev.updatedAt || 0)) {
+        mMap.set(m.id, { ...(prev || {}), ...m });
+      }
+    });
+    dbState.modes = Array.from(mMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  }
+  if (remote.profiles) {
+    ['enzo', 'christian'].forEach(k => {
+      const r = remote.profiles[k];
+      const l = dbState.profiles[k];
+      if (r && Number(r.updatedAt || 0) >= Number(l.updatedAt || 0)) {
+        dbState.profiles[k] = { ...l, ...r };
+      }
+    });
+  }
+  if (remote.avatars) {
+    ['enzo', 'christian'].forEach(k => {
+      const r = remote.avatars[k];
+      const l = dbState.avatars[k];
+      if (r && Number(r.updatedAt || 0) >= Number(l.updatedAt || 0) && r.data) {
+        dbState.avatars[k] = { data: r.data, updatedAt: r.updatedAt };
+      }
+    });
+  }
+  if (Array.isArray(remote.matches)) {
+    const map = new Map();
+    dbState.matches.forEach(m => map.set(m.id, m));
+    remote.matches.forEach(m => {
+      if (!m || !m.id) return;
+      map.set(m.id, mergeMatch(map.get(m.id), m));
+    });
+    dbState.matches = Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  }
+  applyProfileColors();
+}
+
+// ============================================================================
+// SINCRONIZACIÓN CON GOOGLE DRIVE (APPS SCRIPT — RACE-FREE + SELF-HEALING)
+// ============================================================================
+function updateSyncPill(stateOverride) {
+  const pill = document.getElementById('syncPill');
+  const txt = document.getElementById('syncText');
+  if (!pill || !txt) return;
+  pill.className = 'sync-pill';
+  if (!prefs.driveUrl) {
+    txt.textContent = 'Local';
+    return;
+  }
+  if (stateOverride === 'syncing' || syncInFlight) {
+    pill.classList.add('syncing');
+    txt.textContent = 'Subiendo…';
+    return;
+  }
+  if (stateOverride === 'err') {
+    pill.classList.add('err');
+    txt.textContent = 'Sin conexión';
+    return;
+  }
+  const hasDirty = dbState.dirtyMeta || dbState.dirtyAvatars || dbState.dirtyMatchIds.length > 0;
+  if (hasDirty) {
+    pill.classList.add('pending');
+    txt.textContent = 'Pendiente';
+  } else {
+    pill.classList.add('ok');
+    txt.textContent = 'Drive OK';
+  }
+}
+
+function scheduleSync(delayMs = 1600) {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncWithDrive(false), delayMs);
+}
+
+async function manualSync() {
+  if (!prefs.driveUrl) {
+    openSettings();
+    showToast('Configurá tu URL de Google Drive en Ajustes');
+    return;
+  }
+  await syncWithDrive(true, true);
+}
+
+async function fetchWithTimeout(url, options, timeoutMs = 25000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: ctrl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function syncWithDrive(fullPull = false, showFeedback = false) {
+  if (!prefs.driveUrl) return;
+  if (syncInFlight) {
+    syncQueued = true;
+    return;
+  }
+  if (!navigator.onLine) {
+    updateSyncPill('err');
+    if (showFeedback) showToast('Sin internet. Los datos están seguros localmente.');
+    return;
+  }
+  syncInFlight = true;
+  syncQueued = false;
+  updateSyncPill('syncing');
+  let needSelfHeal = false;
+
+  try {
+    const isFirstSync = !dbState.lastSyncAt;
+    const dirtySet = new Set(dbState.dirtyMatchIds);
+    const matchesToPush = (isFirstSync || fullPull)
+      ? JSON.parse(JSON.stringify(dbState.matches))
+      : JSON.parse(JSON.stringify(dbState.matches.filter(m => dirtySet.has(m.id))));
+
+    const pushedVersions = new Map(matchesToPush.map(m => [m.id, Number(m.updatedAt || 0)]));
+    const revBeforePush = stateRevision;
+
+    const payload = {
+      action: 'sync',
+      token: prefs.driveToken || '',
+      lastSyncAt: dbState.lastSyncAt || 0,
+      fullPull: isFirstSync || fullPull,
+      modes: JSON.parse(JSON.stringify(dbState.modes)),
+      profiles: JSON.parse(JSON.stringify(dbState.profiles)),
+      matches: matchesToPush
+    };
+
+    const res = await fetchWithTimeout(prefs.driveUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }, 25000);
+    const json = await res.json();
+    if (!json || !json.ok) throw new Error((json && json.error) || 'SYNC_FAILED');
+
+    mergeRemoteIntoLocal(json);
+    dbState.lastSyncAt = Number(json.serverTime || Date.now());
+
+    dbState.dirtyMatchIds = dbState.dirtyMatchIds.filter(id => {
+      if (!pushedVersions.has(id)) return true;
+      const cur = dbState.matches.find(m => m.id === id);
+      return cur && Number(cur.updatedAt || 0) > pushedVersions.get(id);
+    });
+    if (stateRevision === revBeforePush) dbState.dirtyMeta = false;
+
+    if (!fullPull && json.shardCounts) {
+      const localYearCounts = {};
+      dbState.matches.forEach(m => {
+        const y = getMatchShardYear(m);
+        localYearCounts[y] = (localYearCounts[y] || 0) + 1;
+      });
+      Object.entries(json.shardCounts).forEach(([y, cnt]) => {
+        if ((localYearCounts[y] || 0) < Number(cnt)) needSelfHeal = true;
+      });
+    }
+
+    if (dbState.dirtyAvatars) {
+      const avTsBefore = Math.max(dbState.avatars.enzo.updatedAt || 0, dbState.avatars.christian.updatedAt || 0);
+      const avRes = await fetchWithTimeout(prefs.driveUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'sync_avatars', token: prefs.driveToken || '', avatars: dbState.avatars })
+      }, 25000);
+      const avJson = await avRes.json();
+      if (avJson && avJson.ok && avJson.avatars) {
+        mergeRemoteIntoLocal({ avatars: avJson.avatars });
+        const avTsNow = Math.max(dbState.avatars.enzo.updatedAt || 0, dbState.avatars.christian.updatedAt || 0);
+        if (avTsNow <= avTsBefore) dbState.dirtyAvatars = false;
+      }
+    }
+
+    // Persistir SIEMPRE antes de intentar self-heal
+    await persistLocalDB({ skipSync: true, forceAvatars: true });
+    renderCurrentView();
+    checkAndShowAnnualStarPopup();
+    if (showFeedback && !needSelfHeal) showToast('Sincronizado con Google Drive');
+  } catch (err) {
+    console.warn('Drive sync error:', err);
+    updateSyncPill('err');
+    if (showFeedback) {
+      const msg = err && err.name === 'AbortError' ? 'Tiempo de espera agotado' : (err.message || 'Error de red');
+      showToast('Error de Drive: ' + msg);
+    }
+  } finally {
+    syncInFlight = false;
+    updateSyncPill();
+    if (needSelfHeal) {
+      setTimeout(() => syncWithDrive(true, showFeedback), 150);
+    } else if (syncQueued) {
+      syncQueued = false;
+      setTimeout(() => syncWithDrive(false, false), 400);
+    }
+  }
+}
+
+// ============================================================================
+// 2. MODOS (ACTIVOS / ARCHIVADOS) Y REGLAS MATEMÁTICAS DE AJEDREZ BO7
+// ============================================================================
+function getActiveMatches() {
+  return dbState.matches.filter(m => !m.deleted);
+}
+function getDeletedMatches() {
+  return dbState.matches.filter(m => m.deleted).sort((a, b) => (b.deletedAt || 0) - (a.deletedAt || 0));
+}
+function getModeById(id) {
+  return dbState.modes.find(m => m.id === id) || { id, name: 'Modo', minutes: 0, increment: 0, archived: false };
+}
+/** Modos visibles en Inicio (solo no archivados) */
+function getHomeModes() {
+  return dbState.modes.filter(m => !m.archived);
+}
+/** Modos visibles en Historial y Estadísticas (activos + archivados que tengan >= 1 enfrentamiento jugado) */
+function getHistoryAndStatsModes() {
+  const playedIds = new Set(getActiveMatches().map(m => m.modeId));
+  return dbState.modes.filter(m => !m.archived || playedIds.has(m.id));
+}
+function getOngoingMatchForMode(modeId) {
+  return getActiveMatches().find(m => m.modeId === modeId && m.status === 'ongoing') || null;
+}
+
+function getScore(match) {
+  let enzo = 0, christian = 0, draws = 0;
+  (match.games || []).forEach(g => {
+    if (g.result === 'enzo') enzo++;
+    else if (g.result === 'christian') christian++;
+    else draws++;
+  });
+  return { enzo, christian, draws, played: enzo + christian + draws };
+}
+
+function evaluateMatchStatus(match) {
+  const s = getScore(match);
+  let winner = null;
+  if (s.played < 7) {
+    const rem = 7 - s.played;
+    if (s.enzo > s.christian + rem) winner = 'enzo';
+    else if (s.christian > s.enzo + rem) winner = 'christian';
+  } else {
+    if (s.enzo > s.christian) winner = 'enzo';
+    else if (s.christian > s.enzo) winner = 'christian';
+  }
+  if (winner) {
+    match.status = 'finished';
+    match.winner = winner;
+    const lastG = match.games[match.games.length - 1];
+    match.finishedAt = (lastG && lastG.timestamp) ? lastG.timestamp : (match.finishedAt || Date.now());
+  } else {
+    match.status = 'ongoing';
+    match.winner = null;
+    match.finishedAt = null;
+  }
+  return match;
+}
+
+function getNextWhiteForMode(modeId) {
+  const list = getActiveMatches()
+    .filter(m => m.modeId === modeId)
+    .sort((a, b) => (a.createdAt - b.createdAt));
+  if (!list.length) return null;
+  const last = list[list.length - 1];
+  return last.starterWhite === 'enzo' ? 'christian' : 'enzo';
+}
+
+function getGameWhite(match, gameIndex0) {
+  const starter = match.starterWhite || 'enzo';
+  const other = starter === 'enzo' ? 'christian' : 'enzo';
+  return (gameIndex0 % 2 === 0) ? starter : other;
+}
+
+function isComeback30(match) {
+  if (match.status !== 'finished' || !match.winner) return false;
+  const w = match.winner;
+  const l = w === 'enzo' ? 'christian' : 'enzo';
+  let wScore = 0, lScore = 0;
+  for (const g of (match.games || [])) {
+    if (g.result === w) wScore++;
+    else if (g.result === l) lScore++;
+    if (lScore === 3 && wScore === 0) return true;
+  }
+  return false;
+}
+
+function isSweep40(match) {
+  if (match.status !== 'finished' || !match.winner) return false;
+  const s = getScore(match);
+  return (match.winner === 'enzo' && s.enzo === 4 && s.christian === 0 && s.draws === 0) ||
+         (match.winner === 'christian' && s.christian === 4 && s.enzo === 0 && s.draws === 0);
+}
+
+// ============================================================================
+// 3. MOTOR DE ESTADÍSTICAS (ORDEN CRONOLÓGICO REAL + MEMOIZADO)
+// ============================================================================
+function getFilteredFinishedMatches(filter) {
+  return getActiveMatches().filter(m => {
+    if (m.status !== 'finished' || !m.winner) return false;
+    if (filter.mode !== 'all' && m.modeId !== filter.mode) return false;
+    const dStr = getMatchDateStr(m);
+    if (filter.year !== 'all' && dStr.slice(0, 4) !== String(filter.year)) return false;
+    if (filter.month !== 'all' && dStr.slice(5, 7) !== pad2(filter.month)) return false;
+    return true;
+  }).sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+}
+
+function computeChampionshipsAndStreaks(matches) {
+  // Asegurar orden cronológico estricto por fecha real antes de calcular rachas
+  const chrono = [...matches].sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+  const byMode = new Map();
+  chrono.forEach(m => {
+    if (!byMode.has(m.modeId)) byMode.set(m.modeId, []);
+    byMode.get(m.modeId).push(m);
+  });
+
+  const champs = { enzo: {}, christian: {} };
+  const maxStreak = { enzo: { len: 0, matches: [] }, christian: { len: 0, matches: [] } };
+
+  let curP = null, curArr = [];
+  const flushGeneral = () => {
+    if (curP && curArr.length > maxStreak[curP].len) {
+      maxStreak[curP] = {
+        len: curArr.length,
+        matches: [...curArr].sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt))
+      };
+    }
+  };
+  chrono.forEach(m => {
+    if (m.winner === curP) curArr.push(m);
+    else { flushGeneral(); curP = m.winner; curArr = [m]; }
+  });
+  flushGeneral();
+
+  byMode.forEach((list, modeId) => {
+    list.sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+    let p = null, run = [];
+    const flushRun = () => {
+      if (p && run.length >= 2) {
+        const k = run.length;
+        if (!champs[p][k]) champs[p][k] = [];
+        champs[p][k].push({ modeId, matches: [...run] });
+      }
+    };
+    list.forEach(m => {
+      if (m.winner === p) run.push(m);
+      else { flushRun(); p = m.winner; run = [m]; }
+    });
+    flushRun();
+  });
+
+  return { champs, maxStreak };
+}
+
+function champTitle(k) {
+  const names = {
+    2: 'Bicampeonato', 3: 'Tricampeonato', 4: 'Tetracampeonato',
+    5: 'Pentacampeonato', 6: 'Hexacampeonato', 7: 'Heptacampeonato',
+    8: 'Octacampeonato', 9: 'Eneacampeonato', 10: 'Decacampeonato'
+  };
+  return names[k] || `${k}-campeonato`;
+}
+
+function computeStats(filter) {
+  const key = `${stateRevision}|${filter.mode}|${filter.year}|${filter.month}`;
+  if (statsMemo.key === key && statsMemo.data) return statsMemo.data;
+
+  const matches = getFilteredFinishedMatches(filter);
+  const res = {
+    matches,
+    enzoWins: 0, christianWins: 0,
+    gamesTotal: 0, gamesEnzo: 0, gamesChristian: 0, gamesDraws: 0,
+    whiteWins: { enzo: 0, christian: 0, enzoPlayed: 0, christianPlayed: 0 },
+    blackWins: { enzo: 0, christian: 0, enzoPlayed: 0, christianPlayed: 0 },
+    reasonsWin: { mate: 0, abandon: 0, time: 0 },
+    reasonsDraw: {},
+    sweeps: { enzo: [], christian: [] },
+    comebacks: { enzo: [], christian: [] },
+    clutchG7: { enzo: 0, christian: 0, total: 0 },
+    clutchTB: { enzo: 0, christian: 0, total: 0 },
+    momentum: { g1WonMatch: 0, g1Total: 0, whiteStarterWon: 0, total: matches.length },
+    clock: { enzoTimes: [], christianTimes: [], agony: null, biggest: null },
+    hof: {
+      longestMatch: null,
+      mostDrawsMatch: null,
+      maxGameStreak: { enzo: { len: 0, matchIds: new Set() }, christian: { len: 0, matchIds: new Set() } },
+      bestMonth: { enzo: null, christian: null }
+    },
+    evolution: []
+  };
+
+  let diff = 0;
+  let curGP = null, curGLen = 0, curGMids = new Set();
+  const flushGameStreak = () => {
+    if (curGP && curGLen > res.hof.maxGameStreak[curGP].len) {
+      res.hof.maxGameStreak[curGP] = { len: curGLen, matchIds: new Set(curGMids) };
+    }
+  };
+  const monthWins = { enzo: {}, christian: {} };
+
+  matches.forEach(m => {
+    if (m.winner === 'enzo') { res.enzoWins++; diff++; }
+    else { res.christianWins++; diff--; }
+
+    const dStr = getMatchDateStr(m);
+    const ym = dStr.slice(0, 7);
+    monthWins[m.winner][ym] = (monthWins[m.winner][ym] || 0) + 1;
+    res.evolution.push({ diff, date: dStr, winner: m.winner });
+
+    if (isSweep40(m)) res.sweeps[m.winner].push(m);
+    if (isComeback30(m)) res.comebacks[m.winner].push(m);
+    if (m.starterWhite === m.winner) res.momentum.whiteStarterWon++;
+
+    const games = m.games || [];
+    if (games.length && games[0].result !== 'draw') {
+      res.momentum.g1Total++;
+      if (games[0].result === m.winner) res.momentum.g1WonMatch++;
+    }
+
+    if (!res.hof.longestMatch || games.length > (res.hof.longestMatch.games || []).length) {
+      res.hof.longestMatch = m;
+    }
+    const sc = getScore(m);
+    if (sc.draws > 0 && (!res.hof.mostDrawsMatch || sc.draws > getScore(res.hof.mostDrawsMatch).draws)) {
+      res.hof.mostDrawsMatch = m;
+    }
+
+    let runE = 0, runC = 0;
+    games.forEach((g, idx) => {
+      res.gamesTotal++;
+      const wPlayer = g.white || getGameWhite(m, idx);
+      const bPlayer = wPlayer === 'enzo' ? 'christian' : 'enzo';
+      res.whiteWins[wPlayer + 'Played']++;
+      res.blackWins[bPlayer + 'Played']++;
+
+      if (idx === 6 && runE === runC && g.result !== 'draw') {
+        res.clutchG7.total++;
+        res.clutchG7[g.result]++;
+      }
+      if (idx >= 7 && g.result !== 'draw') {
+        res.clutchTB.total++;
+        res.clutchTB[g.result]++;
+      }
+
+      if (g.result === 'enzo') {
+        res.gamesEnzo++; runE++;
+        if (wPlayer === 'enzo') res.whiteWins.enzo++; else res.blackWins.enzo++;
+        if (curGP === 'enzo') { curGLen++; curGMids.add(m.id); }
+        else { flushGameStreak(); curGP = 'enzo'; curGLen = 1; curGMids = new Set([m.id]); }
+      } else if (g.result === 'christian') {
+        res.gamesChristian++; runC++;
+        if (wPlayer === 'christian') res.whiteWins.christian++; else res.blackWins.christian++;
+        if (curGP === 'christian') { curGLen++; curGMids.add(m.id); }
+        else { flushGameStreak(); curGP = 'christian'; curGLen = 1; curGMids = new Set([m.id]); }
+      } else {
+        res.gamesDraws++;
+        flushGameStreak(); curGP = null; curGLen = 0; curGMids = new Set();
+        const dr = g.reason || 'Acuerdo mutuo';
+        res.reasonsDraw[dr] = (res.reasonsDraw[dr] || 0) + 1;
+      }
+
+      if (g.result !== 'draw') {
+        if (g.reason === 'mate') res.reasonsWin.mate++;
+        else if (g.reason === 'abandon') res.reasonsWin.abandon++;
+        else if (g.reason === 'time') {
+          res.reasonsWin.time++;
+          if (typeof g.timeLeftCs === 'number' && g.timeLeftCs >= 0) {
+            res.clock[g.result + 'Times'].push(g.timeLeftCs);
+            const rec = { cs: g.timeLeftCs, player: g.result, match: m, game: g };
+            if (!res.clock.agony || g.timeLeftCs < res.clock.agony.cs) res.clock.agony = rec;
+            if (!res.clock.biggest || g.timeLeftCs > res.clock.biggest.cs) res.clock.biggest = rec;
+          }
+        }
+      }
+    });
+  });
+  flushGameStreak();
+
+  ['enzo', 'christian'].forEach(p => {
+    let bestYM = null, bestN = 0;
+    Object.entries(monthWins[p]).forEach(([ym, n]) => {
+      if (n > bestN) { bestN = n; bestYM = ym; }
+    });
+    if (bestYM) res.hof.bestMonth[p] = { ym: bestYM, wins: bestN };
+  });
+
+  const cs = computeChampionshipsAndStreaks(matches);
+  res.champs = cs.champs;
+  res.maxStreak = cs.maxStreak;
+
+  statsMemo = { key, data: res };
+  return res;
+}
+
+function formatCs(cs) {
+  if (typeof cs !== 'number' || isNaN(cs)) return '--';
+  const totalSec = Math.floor(cs / 100);
+  const cent = cs % 100;
+  const min = Math.floor(totalSec / 60);
+  const sec = totalSec % 60;
+  return `${pad2(min)}:${pad2(sec)}.${pad2(cent)}`;
+}
+
+function getCurrentModeStreak(modeId) {
+  const finished = getActiveMatches()
+    .filter(m => m.modeId === modeId && m.status === 'finished' && m.winner)
+    .sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+  if (!finished.length) return { winner: null, count: 0 };
+  const lastW = finished[finished.length - 1].winner;
+  let count = 0;
+  for (let i = finished.length - 1; i >= 0; i--) {
+    if (finished[i].winner === lastW) count++;
+    else break;
+  }
+  return { winner: lastW, count };
+}
+
+function getStakesBanner(modeId) {
+  const st = getCurrentModeStreak(modeId);
+  const mName = getModeById(modeId).name;
+  if (!st.winner) return `Primer enfrentamiento oficial en ${mName}`;
+  const wName = dbState.profiles[st.winner].name;
+  const oName = dbState.profiles[st.winner === 'enzo' ? 'christian' : 'enzo'].name;
+  return `${wName} busca el ${champTitle(st.count + 1)} en ${mName} · ${oName} puede cortar la racha`;
+}
+
+// ============================================================================
+// 4. MOTOR DE FONDOS ANIMADOS
+// ============================================================================
+const BgEngine = (() => {
+  let raf = null, ctx = null, canvas = null, w = 0, h = 0, t = 0;
+  let pieces = [], sparks = [], nodes = [], knightPath = [];
+
+  function init() {
+    canvas = document.getElementById('bgCanvas');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    resize();
+    window.addEventListener('resize', resize);
+    restart();
+  }
+
+  function resize() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seedEntities();
+  }
+
+  function seedEntities() {
+    const glyphs = ['♔', '♕', '♖', '♗', '♘', '♙'];
+    pieces = Array.from({ length: 18 }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vy: 0.14 + Math.random() * 0.24, vx: (Math.random() - 0.5) * 0.12,
+      size: 20 + Math.random() * 26,
+      rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.003,
+      g: glyphs[Math.floor(Math.random() * glyphs.length)],
+      alpha: 0.06 + Math.random() * 0.09
+    }));
+    sparks = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: 1.4 + Math.random() * 2.4,
+      vx: (Math.random() - 0.5) * 0.4, vy: -0.22 - Math.random() * 0.45,
+      side: i % 2 === 0 ? 'enzo' : 'christian',
+      phase: Math.random() * Math.PI * 2
+    }));
+    nodes = Array.from({ length: 24 }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.24
+    }));
+    knightPath = [{ gx: 3, gy: 3 }];
+  }
+
+  function restart() {
+    cancelAnimationFrame(raf);
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    if (prefs.bgEffect === 'none') return;
+    loop();
+  }
+
+  function loop() {
+    if (document.hidden || prefs.bgEffect === 'none') { raf = null; return; }
+    t += 0.016;
+    ctx.clearRect(0, 0, w, h);
+    const isLight = prefs.theme === 'ivory';
+    const baseRgb = isLight ? '15,23,42' : '255,255,255';
+
+    if (prefs.bgEffect === 'chess-pieces') {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      pieces.forEach(p => {
+        p.y -= p.vy; p.x += p.vx; p.rot += p.vrot;
+        if (p.y < -40) { p.y = h + 40; p.x = Math.random() * w; }
+        if (p.x < -40) p.x = w + 40;
+        if (p.x > w + 40) p.x = -40;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.font = `${p.size}px serif`;
+        ctx.fillStyle = `rgba(${baseRgb},${p.alpha})`;
+        ctx.fillText(p.g, 0, 0);
+        ctx.restore();
+      });
+    } else if (prefs.bgEffect === 'chessboard-wave') {
+      const sz = 44;
+      const cols = Math.ceil(w / sz) + 1;
+      const rows = Math.ceil(h / sz) + 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if ((r + c) % 2 === 0) {
+            const wave = 0.022 + 0.03 * (0.5 + 0.5 * Math.sin(t * 0.9 + c * 0.45 + r * 0.35));
+            ctx.fillStyle = `rgba(${baseRgb},${wave})`;
+            ctx.fillRect(c * sz, r * sz, sz, sz);
+          }
+        }
+      }
+    } else if (prefs.bgEffect === 'knight-tour') {
+      const cell = 54;
+      const cols = Math.max(6, Math.floor(w / cell));
+      const rows = Math.max(8, Math.floor(h / cell));
+      ctx.strokeStyle = `rgba(${baseRgb},0.045)`; ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += cell) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y <= h; y += cell) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      if (Math.floor(t * 1.1) !== Math.floor((t - 0.016) * 1.1)) {
+        const last = knightPath[knightPath.length - 1];
+        const moves = [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]]
+          .map(([dx,dy]) => ({ gx: last.gx + dx, gy: last.gy + dy }))
+          .filter(m => m.gx >= 0 && m.gx < cols && m.gy >= 0 && m.gy < rows);
+        if (moves.length) {
+          knightPath.push(moves[Math.floor(Math.random() * moves.length)]);
+          if (knightPath.length > 14) knightPath.shift();
+        }
+      }
+      ctx.lineWidth = 2;
+      for (let i = 1; i < knightPath.length; i++) {
+        const a = knightPath[i - 1], b = knightPath[i];
+        ctx.strokeStyle = `rgba(245,158,11,${(i / knightPath.length) * 0.34})`;
+        ctx.beginPath();
+        ctx.moveTo(a.gx * cell + cell / 2, a.gy * cell + cell / 2);
+        ctx.lineTo(b.gx * cell + cell / 2, b.gy * cell + cell / 2);
+        ctx.stroke();
+      }
+      const head = knightPath[knightPath.length - 1];
+      ctx.font = '20px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(245,158,11,0.55)';
+      ctx.fillText('♘', head.gx * cell + cell / 2, head.gy * cell + cell / 2);
+    } else if (prefs.bgEffect === 'checkmate-sparks') {
+      const eCol = dbState.profiles.enzo.color || '#ef4444';
+      const cCol = dbState.profiles.christian.color || '#3b82f6';
+      sparks.forEach(s => {
+        s.x += s.vx; s.y += s.vy;
+        if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+        ctx.globalAlpha = Math.max(0.05, 0.2 + 0.22 * Math.sin(t * 1.8 + s.phase));
+        ctx.fillStyle = s.side === 'enzo' ? eCol : cCol;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    } else if (prefs.bgEffect === 'constellation') {
+      nodes.forEach(n => {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      });
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(${baseRgb},${(1 - d / 130) * 0.14})`;
+            ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = `rgba(${baseRgb},0.24)`;
+        ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, 2, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (prefs.bgEffect === 'aurora') {
+      const grad = ctx.createRadialGradient(
+        w * (0.3 + 0.2 * Math.sin(t * 0.35)), h * (0.25 + 0.1 * Math.cos(t * 0.28)), 20,
+        w * 0.5, h * 0.4, Math.max(w, h) * 0.7
+      );
+      grad.addColorStop(0, 'rgba(99,102,241,0.15)');
+      grad.addColorStop(0.5, 'rgba(139,92,246,0.08)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    raf = requestAnimationFrame(loop);
+  }
+
+  return { init, restart };
+})();
+
+function applyVisualPrefs() {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', prefs.theme);
+  root.setAttribute('data-ui-design', prefs.uiDesign || 'modern');
+  root.setAttribute('data-density', prefs.density || 'comfortable');
+  root.setAttribute('data-card-style', prefs.cardStyle || 'elevated');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    const bgMap = {
+      obsidian: '#0d1017', ivory: '#f3f5f9', walnut: '#16110d',
+      emerald: '#0a1511', royal: '#090e1c', amoled: '#000000',
+      nordic: '#181e27', burgundy: '#170d12'
+    };
+    metaTheme.setAttribute('content', bgMap[prefs.theme] || '#0d1017');
+  }
+  BgEngine.restart();
+}
+
+function applyProfileColors() {
+  const root = document.documentElement;
+  root.style.setProperty('--enzo', dbState.profiles.enzo.color || '#ef4444');
+  root.style.setProperty('--christian', dbState.profiles.christian.color || '#3b82f6');
+}
+
+
+// ============================================================================
+// MOTOR DE ESTRELLAS ANUALES (ESCUDO DE SELECCIÓN MUNDIALISTA)
+// ============================================================================
+let annualStarsMemo = { rev: -1, year: -1, data: null };
+let pendingAnnualQueue = [];
+
+/**
+ * Calcula las estrellas anuales ganadas por cada jugador en años YA FINALIZADOS.
+ * Reglas exactas:
+ * - Solo cuenta enfrentamientos finalizados dentro de ese año calendario (sin arrastrar años previos).
+ * - Solo se otorga al finalizar el año (año < año actual).
+ * - 1.º criterio: quien más modos de juego haya liderado en ese año.
+ * - 2.º criterio (desempate): general de enfrentamientos ganados en todos los modos durante ese año.
+ * - 3.º criterio (desempate): cantidad total de partidas individuales ganadas durante ese año.
+ */
+function evaluateYearStandings(yearNum) {
+  const yStr = String(yearNum);
+  const yearMatches = getActiveMatches().filter(m =>
+    m.status === 'finished' && m.winner && getMatchDateStr(m).slice(0, 4) === yStr
+  );
+  if (!yearMatches.length) return null;
+
+  const byMode = new Map();
+  let enzoMatches = 0, christianMatches = 0;
+  let enzoGames = 0, christianGames = 0;
+
+  yearMatches.forEach(m => {
+    if (m.winner === 'enzo') enzoMatches++;
+    else if (m.winner === 'christian') christianMatches++;
+
+    if (!byMode.has(m.modeId)) byMode.set(m.modeId, { modeId: m.modeId, enzo: 0, christian: 0 });
+    const mb = byMode.get(m.modeId);
+    if (m.winner === 'enzo') mb.enzo++;
+    else if (m.winner === 'christian') mb.christian++;
+
+    (m.games || []).forEach(g => {
+      if (g.result === 'enzo') enzoGames++;
+      else if (g.result === 'christian') christianGames++;
+    });
+  });
+
+  let enzoModesLed = 0, christianModesLed = 0, tiedModes = 0;
+  const modeBreakdown = [];
+  byMode.forEach(mb => {
+    let leader = 'tie';
+    if (mb.enzo > mb.christian) { leader = 'enzo'; enzoModesLed++; }
+    else if (mb.christian > mb.enzo) { leader = 'christian'; christianModesLed++; }
+    else { tiedModes++; }
+    modeBreakdown.push({
+      modeId: mb.modeId,
+      modeName: getModeById(mb.modeId).name,
+      enzo: mb.enzo,
+      christian: mb.christian,
+      leader
+    });
+  });
+  modeBreakdown.sort((a, b) => (b.enzo + b.christian) - (a.enzo + a.christian));
+
+  let winner = null;
+  let decidedBy = 'tie';
+  if (enzoModesLed !== christianModesLed) {
+    winner = enzoModesLed > christianModesLed ? 'enzo' : 'christian';
+    decidedBy = 'modes';
+  } else if (enzoMatches !== christianMatches) {
+    winner = enzoMatches > christianMatches ? 'enzo' : 'christian';
+    decidedBy = 'matches';
+  } else if (enzoGames !== christianGames) {
+    winner = enzoGames > christianGames ? 'enzo' : 'christian';
+    decidedBy = 'games';
+  }
+
+  return {
+    year: yearNum,
+    winner,
+    decidedBy,
+    enzoModesLed,
+    christianModesLed,
+    tiedModes,
+    enzoMatches,
+    christianMatches,
+    enzoGames,
+    christianGames,
+    totalMatches: yearMatches.length,
+    modeBreakdown
+  };
+}
+
+function computeAnnualStars() {
+  const currentYear = new Date().getFullYear();
+  if (annualStarsMemo.rev === stateRevision && annualStarsMemo.year === currentYear && annualStarsMemo.data) {
+    return annualStarsMemo.data;
+  }
+
+  const yearsSet = new Set();
+  getActiveMatches().forEach(m => {
+    if (m.status === 'finished' && m.winner) {
+      const y = Number(getMatchDateStr(m).slice(0, 4));
+      if (!isNaN(y) && y > 1900) yearsSet.add(y);
+    }
+  });
+
+  const sortedYears = Array.from(yearsSet).sort((a, b) => a - b);
+  const awards = [];
+  const counts = { enzo: 0, christian: 0 };
+  const byPlayer = { enzo: [], christian: [] };
+
+  sortedYears.forEach(y => {
+    if (y >= currentYear) return; // Solo años finalizados otorgan estrella
+    const res = evaluateYearStandings(y);
+    if (res && res.winner) {
+      counts[res.winner]++;
+      res.starNumber = counts[res.winner];
+      byPlayer[res.winner].push(res);
+      awards.push(res);
+    }
+  });
+
+  const currentYearRace = evaluateYearStandings(currentYear);
+  const data = { awards, counts, byPlayer, currentYear, currentYearRace };
+  annualStarsMemo = { rev: stateRevision, year: currentYear, data };
+  return data;
+}
+
+function getDisplayStarCount(player) {
+  return computeAnnualStars().counts[player] || 0;
+}
+
+/** Diseño SVG propio de estrella dorada biselada de 5 puntas (NO emoji) */
+function renderGoldStarSVG(size = 14, extraCls = '') {
+  return `<svg class="crest-star ${extraCls}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
+    <polygon points="12,1.2 14.95,8.1 22.4,8.65 16.7,13.5 18.45,20.85 12,16.85 5.55,20.85 7.3,13.5 1.6,8.65 9.05,8.1"
+      fill="url(#goldStarMain)" stroke="#fef08a" stroke-width="0.9" stroke-linejoin="round"/>
+    <polygon points="12,1.2 14.95,8.1 12,11.6 9.05,8.1" fill="url(#goldStarFacetLight)"/>
+    <polygon points="1.6,8.65 9.05,8.1 12,11.6 7.3,13.5" fill="url(#goldStarFacetLight)"/>
+    <polygon points="12,11.6 16.7,13.5 18.45,20.85 12,16.85" fill="url(#goldStarFacetDark)"/>
+    <polygon points="12,11.6 22.4,8.65 16.7,13.5" fill="url(#goldStarFacetDark)"/>
+    <circle cx="12" cy="11.3" r="1.15" fill="#fffbeb" opacity="0.65"/>
+  </svg>`;
+}
+
+/**
+ * Construye el arco mundialista de estrellas ARRIBA de la foto de perfil.
+ * Se adapta estéticamente a cualquier cantidad (1, 2, 3, 5, 10, 15, 30+ estrellas).
+ */
+function renderStarArcHTML(count, sizeMode = 'md', highlightNewest = false) {
+  const n = Math.max(0, parseInt(count, 10) || 0);
+  if (n === 0) return '';
+
+  const scale = sizeMode === 'lg' ? 1.25 : sizeMode === 'sm' ? 0.78 : 1;
+
+  // Para 19+ estrellas: corona de 5 estrellas arqueadas + emblema metálico ×N
+  if (n >= 19) {
+    const sz = Math.round(12 * scale);
+    const arcRow = buildCurvedStarRow(5, sz, 4.5 * scale, highlightNewest);
+    return `
+      <div class="star-arc ${sizeMode}" aria-label="${n} estrellas anuales">
+        ${arcRow}
+        <div class="star-count-pill">${renderGoldStarSVG(Math.round(9 * scale))}<span>×${n}</span></div>
+      </div>`;
+  }
+
+  let rowsSpec = [];
+  let baseSz = 14;
+  if (n <= 3) {
+    rowsSpec = [n];
+    baseSz = n === 1 ? 16 : 14;
+  } else if (n <= 5) {
+    rowsSpec = [n];
+    baseSz = 12.5;
+  } else if (n <= 10) {
+    const top = Math.floor(n / 2);
+    const bot = n - top;
+    rowsSpec = [top, bot];
+    baseSz = 11.5;
+  } else {
+    const top = Math.floor(n / 3);
+    const mid = Math.floor((n - top) / 2);
+    const bot = n - top - mid;
+    rowsSpec = [top, mid, bot];
+    baseSz = 10;
+  }
+
+  const starPx = Math.max(8, Math.round(baseSz * scale));
+  const rowsHtml = rowsSpec.map((cnt, rIdx) => {
+    const isTopRow = rIdx === 0;
+    const curveDepth = (cnt <= 1 ? 0 : cnt === 2 ? 2 : cnt === 3 ? 3.5 : 4.5) * scale;
+    const pulseCenter = highlightNewest && isTopRow;
+    return buildCurvedStarRow(cnt, starPx, curveDepth, pulseCenter);
+  }).join('');
+
+  return `<div class="star-arc ${sizeMode}" aria-label="${n} ${n === 1 ? 'estrella anual' : 'estrellas anuales'}">${rowsHtml}</div>`;
+}
+
+function buildCurvedStarRow(count, starPx, curveDepth, highlightMiddle = false) {
+  const mid = (count - 1) / 2;
+  let items = '';
+  for (let i = 0; i < count; i++) {
+    const norm = count > 1 ? (i - mid) / mid : 0;
+    const yOff = (norm * norm * curveDepth).toFixed(1);
+    const rot = (norm * (count <= 2 ? 9 : 14)).toFixed(1);
+    const isMiddle = i === Math.floor(count / 2);
+    const extraCls = (highlightMiddle && isMiddle) ? 'new-star-pulse' : '';
+    items += `<span style="display:inline-flex;margin:0 1px;transform:translateY(${yOff}px) rotate(${rot}deg)">${renderGoldStarSVG(starPx, extraCls)}</span>`;
+  }
+  return `<div class="star-row">${items}</div>`;
+}
+
+function checkAndShowAnnualStarPopup() {
+  if (document.querySelector('.full-screen-modal.open, .overlay.open, .victory-overlay.open, .annual-overlay.open')) return;
+  const { awards } = computeAnnualStars();
+  const seen = new Set(prefs.announcedStarYears || []);
+  pendingAnnualQueue = awards.filter(a => !seen.has(a.year));
+  if (pendingAnnualQueue.length > 0) {
+    showAnnualStarPopup(pendingAnnualQueue[0], false);
+  }
+}
+
+function showAnnualStarPopup(award, isPreview = false) {
+  if (!award || !award.winner) return;
+  const w = award.winner;
+  const prof = dbState.profiles[w];
+  const totalStars = award.starNumber || Math.max(1, getDisplayStarCount(w));
+
+  const criterionLabel = award.decidedBy === 'modes'
+    ? `Lideró más modos en ${award.year} (${award.enzoModesLed} - ${award.christianModesLed})`
+    : award.decidedBy === 'matches'
+      ? `Desempate por enfrentamientos generales de ${award.year} (${award.enzoMatches} - ${award.christianMatches})`
+      : `Desempate por partidas totales de ${award.year} (${award.enzoGames} - ${award.christianGames})`;
+
+  const modesChips = (award.modeBreakdown || []).map(mb => {
+    const col = mb.leader === 'enzo' ? 'var(--enzo)' : mb.leader === 'christian' ? 'var(--christian)' : 'var(--text-muted)';
+    const lName = mb.leader === 'tie' ? 'Empate' : dbState.profiles[mb.leader].name;
+    return `<span class="annual-mode-chip" style="border-color:color-mix(in srgb,${col} 55%,var(--border))">
+      ${esc(mb.modeName)} · <strong style="color:${col}">${esc(lName)}</strong> (${mb.enzo}-${mb.christian})
+    </span>`;
+  }).join('');
+
+  const modal = document.getElementById('annualModal');
+  modal.innerHTML = `
+    <div class="annual-rays"></div>
+    <div class="annual-hero-star-wrap">
+      <div class="annual-burst-ring"></div>
+      <div class="annual-hero-star">${renderGoldStarSVG(64)}</div>
+    </div>
+    <div><span class="annual-year-pill">ESTRELLA ANUAL ${award.year}</span></div>
+
+    <div style="display:flex;justify-content:center;margin:6px 0 8px;position:relative;z-index:2">
+      <div class="avatar-crest">
+        ${renderStarArcHTML(totalStars, 'lg', true)}
+        ${renderAvatarRaw(w, 'avatar-lg')}
+      </div>
+    </div>
+
+    <div class="annual-title" style="color:${prof.color}">¡${esc(prof.name)} conquista ${award.year}!</div>
+    <div class="annual-sub">${totalStars}.ª Estrella sobre su escudo</div>
+
+    <div class="annual-breakdown">
+      <div style="font-size:.78rem;font-weight:800;color:#fde68a;margin-bottom:4px">🏅 ${esc(criterionLabel)}</div>
+      <div style="font-size:.75rem;color:var(--text-muted)">
+        Modos liderados: <strong style="color:var(--enzo)">${award.enzoModesLed}</strong> - <strong style="color:var(--christian)">${award.christianModesLed}</strong>
+        · Series: <strong style="color:var(--enzo)">${award.enzoMatches}</strong>-<strong style="color:var(--christian)">${award.christianMatches}</strong>
+        · Partidas: <strong style="color:var(--enzo)">${award.enzoGames}</strong>-<strong style="color:var(--christian)">${award.christianGames}</strong>
+      </div>
+      <div class="annual-modes-list">${modesChips}</div>
+    </div>
+
+    <button class="annual-btn-gold" onclick="dismissAnnualStarPopup(${award.year}, ${isPreview})">
+      ${isPreview ? 'Cerrar' : '¡Sumar estrella al escudo!'}
+    </button>
+  `;
+  currentAnnualPopupState = { year: award.year, isPreview: Boolean(isPreview) };
+  document.getElementById('annualOverlay').classList.add('open');
+}
+
+function dismissAnnualStarPopup(yearNum, isPreview) {
+  document.getElementById('annualOverlay').classList.remove('open');
+  currentAnnualPopupState = null;
+  if (!isPreview) {
+    if (!Array.isArray(prefs.announcedStarYears)) prefs.announcedStarYears = [];
+    if (!prefs.announcedStarYears.includes(yearNum)) {
+      prefs.announcedStarYears.push(yearNum);
+      savePrefs();
+    }
+    pendingAnnualQueue = pendingAnnualQueue.filter(a => a.year !== yearNum);
+    if (pendingAnnualQueue.length > 0) {
+      setTimeout(() => showAnnualStarPopup(pendingAnnualQueue[0], false), 350);
+    }
+  }
+}
+
+
+function renderAvatarRaw(player, cls = '') {
+  const prof = dbState.profiles[player];
+  const av = dbState.avatars[player] && dbState.avatars[player].data;
+  const col = prof.color || (player === 'enzo' ? '#ef4444' : '#3b82f6');
+  const inner = av ? `<img src="${av}" alt="${esc(prof.name)}" />` : esc(prof.name.charAt(0).toUpperCase());
+  return `<div class="avatar ${cls}" style="background:${col};border-color:${col};">${inner}</div>`;
+}
+
+function renderAvatar(player, cls = '', showStars = true) {
+  const raw = renderAvatarRaw(player, cls);
+  if (!showStars) return raw;
+  const starCount = getDisplayStarCount(player);
+  if (starCount <= 0) return raw;
+  const sizeMode = cls.includes('avatar-lg') ? 'lg' : cls.includes('avatar-sm') ? 'sm' : 'md';
+  return `<div class="avatar-crest">${renderStarArcHTML(starCount, sizeMode, false)}${raw}</div>`;
+}
+
+// ============================================================================
+// 5. CARRUSEL DUAL-LAYER DEL INICIO (FLUIDO, SIN SALTOS, SOLO MODOS ACTIVOS)
+// ============================================================================
+function stopCarouselTimer() {
+  if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+}
+
+function startCarouselTimer() {
+  stopCarouselTimer();
+  const homeModes = getHomeModes();
+  if (activeTab !== 'home' || homeModes.length <= 1 || !prefs.carouselSpeed || prefs.carouselSpeed <= 0) return;
+  carouselTimer = setInterval(() => {
+    if (document.hidden || activeTab !== 'home') return;
+    if (document.querySelector('.full-screen-modal.open, .overlay.open, .victory-overlay.open, .annual-overlay.open')) return;
+    stepCarousel(1);
+  }, prefs.carouselSpeed);
+}
+
+function stepCarousel(delta) {
+  const homeModes = getHomeModes();
+  if (!homeModes.length) return;
+  carouselDirection = delta >= 0 ? 'next' : 'prev';
+  carouselIndex = (carouselIndex + delta + homeModes.length) % homeModes.length;
+  updateCarouselSlide(true);
+}
+
+function jumpCarousel(idx) {
+  const homeModes = getHomeModes();
+  if (!homeModes.length || idx === carouselIndex) return;
+  carouselDirection = idx > carouselIndex ? 'next' : 'prev';
+  carouselIndex = idx;
+  updateCarouselSlide(true);
+  startCarouselTimer();
+}
+
+function buildCarouselSlideHTML(mode) {
+  const finished = getActiveMatches()
+    .filter(m => m.modeId === mode.id && m.status === 'finished' && m.winner)
+    .sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+  let e = 0, c = 0;
+  finished.forEach(m => { if (m.winner === 'enzo') e++; else c++; });
+  const total = e + c;
+  const ePct = total ? (e / total) * 100 : 50;
+  const cPct = total ? (c / total) * 100 : 50;
+
+  let vigenteHtml = 'Sin campeón vigente aún';
+  if (finished.length) {
+    const lastW = finished[finished.length - 1].winner;
+    let run = 0;
+    for (let i = finished.length - 1; i >= 0; i--) {
+      if (finished[i].winner === lastW) run++; else break;
+    }
+    const name = dbState.profiles[lastW].name;
+    const col = dbState.profiles[lastW].color;
+    const extra = run >= 2 ? ` (${champTitle(run)})` : '';
+    vigenteHtml = `<span>👑 Vigente: <strong style="color:${col}">${esc(name)}</strong>${esc(extra)}</span>`;
+  }
+
+  return `
+    <div class="h2h-row">
+      <div class="h2h-player">
+        ${renderAvatar('enzo')}
+        <div class="h2h-name">${esc(dbState.profiles.enzo.name)}</div>
+      </div>
+      <div class="h2h-score-wrap">
+        <div class="h2h-score">
+          <span style="color:var(--enzo)">${e}</span>
+          <span class="h2h-sep">-</span>
+          <span style="color:var(--christian)">${c}</span>
+        </div>
+        <div class="h2h-total">${total} ${total === 1 ? 'serie' : 'series'}</div>
+      </div>
+      <div class="h2h-player">
+        ${renderAvatar('christian')}
+        <div class="h2h-name">${esc(dbState.profiles.christian.name)}</div>
+      </div>
+    </div>
+    <div class="prop-bar">
+      <div class="prop-enzo" style="width:${ePct}%;background:var(--enzo)"></div>
+      <div class="prop-christian" style="width:${cPct}%;background:var(--christian)"></div>
+    </div>
+    <div class="vigente-row">${vigenteHtml}</div>
+  `;
+}
+
+function updateCarouselSlide(animate = true) {
+  const viewport = document.getElementById('heroViewport');
+  const chip = document.getElementById('heroModeChip');
+  const dots = document.getElementById('heroDots');
+  const homeModes = getHomeModes();
+  if (!viewport || !homeModes.length) return;
+
+  if (carouselIndex >= homeModes.length) carouselIndex = 0;
+  const mode = homeModes[carouselIndex];
+
+  if (chip) chip.innerHTML = `⏱️ ${esc(mode.name)} <span style="opacity:.65;font-weight:600">(${mode.minutes}m + ${mode.increment}s)</span>`;
+  if (dots) {
+    dots.innerHTML = homeModes.map((m, i) =>
+      `<button class="c-dot ${i === carouselIndex ? 'active' : ''}" onclick="jumpCarousel(${i})" aria-label="${esc(m.name)}"></button>`
+    ).join('');
+  }
+
+  clearTimeout(carouselCleanupTimer);
+  const prevSlide = viewport.querySelector('.hero-slide:not(.leaving)');
+  viewport.querySelectorAll('.hero-slide.leaving').forEach(el => el.remove());
+
+  const nextSlide = document.createElement('div');
+  nextSlide.className = 'hero-slide';
+  nextSlide.innerHTML = buildCarouselSlideHTML(mode);
+
+  const animType = prefs.carouselAnim || 'slide';
+  if (!animate || !prevSlide || animType === 'none') {
+    viewport.innerHTML = '';
+    viewport.appendChild(nextSlide);
+    return;
+  }
+
+  const inCls = animType === 'slide'
+    ? (carouselDirection === 'next' ? 'c-in-slide-next' : 'c-in-slide-prev')
+    : `c-in-${animType}`;
+  const outCls = animType === 'slide'
+    ? (carouselDirection === 'next' ? 'c-out-slide-next' : 'c-out-slide-prev')
+    : `c-out-${animType}`;
+
+  prevSlide.classList.add('leaving', outCls);
+  nextSlide.classList.add(inCls);
+  viewport.appendChild(nextSlide);
+
+  carouselCleanupTimer = setTimeout(() => {
+    if (prevSlide && prevSlide.parentNode) prevSlide.remove();
+    nextSlide.classList.remove(inCls);
+  }, 880);
+}
+
+// ============================================================================
+// 6. VISTAS PRINCIPALES (INICIO, HISTORIAL, ESTADÍSTICAS)
+// ============================================================================
+function switchTab(tab) {
+  if (activeTab === tab) return;
+  activeTab = tab;
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function renderCurrentView() {
+  stopCarouselTimer();
+  const main = document.getElementById('mainView');
+  if (!main) return;
+  if (activeTab === 'home') {
+    renderHome(main);
+    startCarouselTimer();
+  } else if (activeTab === 'history') {
+    renderHistory(main);
+  } else if (activeTab === 'stats') {
+    renderStats(main);
+  }
+  if (activeLiveMatchId && document.getElementById('liveScreen').classList.contains('open')) {
+    renderLiveMatch(activeLiveMatchId);
+  }
+}
+
+function renderHome(main) {
+  const homeModes = getHomeModes();
+  const ongoing = getActiveMatches()
+    .filter(m => m.status === 'ongoing')
+    .sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
+
+  let ongoingHtml = '';
+  if (ongoing.length) {
+    ongoingHtml = `<div class="section-title"><span>Enfrentamientos en curso (${ongoing.length})</span></div>` +
+      ongoing.map(m => {
+        const mode = getModeById(m.modeId);
+        const sc = getScore(m);
+        return `
+          <div class="ongoing-card" onclick="openLiveMatch('${m.id}')">
+            <div>
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+                <span class="ongoing-badge">● EN CURSO</span>
+                <strong>${esc(mode.name)}</strong>
+              </div>
+              <div style="font-size:.8rem;color:var(--text-muted)">
+                ${sc.played} ${sc.played === 1 ? 'partida' : 'partidas'} · ${formatShortDate(m.createdAt)}
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:1.22rem;font-weight:900;font-family:var(--font-num)">
+                <span style="color:var(--enzo)">${sc.enzo}</span> - <span style="color:var(--christian)">${sc.christian}</span>
+              </div>
+              <div style="font-size:.72rem;color:var(--text-muted)">${sc.draws} tablas · Retomar ›</div>
+            </div>
+          </div>`;
+      }).join('');
+  }
+
+  const heroBlock = homeModes.length ? `
+    <div class="hero-card" id="heroCarouselCard" data-no-tab-swipe="true">
+      <div class="hero-top">
+        <div id="heroModeChip" class="hero-mode-chip">⏱️</div>
+        <div class="hero-nav-btns">
+          <button class="hero-mini-btn" onclick="stepCarousel(-1);startCarouselTimer()" aria-label="Modo anterior">‹</button>
+          <button class="hero-mini-btn" onclick="stepCarousel(1);startCarouselTimer()" aria-label="Modo siguiente">›</button>
+        </div>
+      </div>
+      <div id="heroViewport" class="hero-viewport"></div>
+      <div id="heroDots" class="carousel-dots"></div>
+    </div>
+  ` : `
+    <div class="hero-card" style="text-align:center;padding:24px 18px">
+      <div style="font-size:2rem;margin-bottom:6px">♞</div>
+      <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px">Todavía no creaste modos de juego</div>
+      <div style="font-size:.84rem;color:var(--text-muted);margin-bottom:14px">
+        Creá tus ritmos favoritos (ej: 3+1, 5+0, 10+0) para empezar a registrar enfrentamientos al Mejor de 7.
+      </div>
+      <button class="btn-primary" onclick="openCreateModeSheet()">＋ Crear primer modo</button>
+    </div>
+  `;
+
+  const modesHtml = homeModes.length ? `
+    <div class="modes-grid">
+      ${homeModes.map(mode => {
+        const activeOngoing = getOngoingMatchForMode(mode.id);
+        const nextW = getNextWhiteForMode(mode.id);
+        const fin = getActiveMatches().filter(m => m.modeId === mode.id && m.status === 'finished');
+        let e = 0, c = 0;
+        fin.forEach(m => { if (m.winner === 'enzo') e++; else c++; });
+        const whiteLabel = activeOngoing
+          ? `<span style="color:var(--gold);font-weight:700">● Serie en curso · Retomar</span>`
+          : (nextW
+              ? `⬜ Empieza: <strong style="color:var(--${nextW})">${esc(dbState.profiles[nextW].name)}</strong>`
+              : `⬜ Empieza: <strong>A elegir</strong>`);
+        return `
+          <div class="mode-tile ${activeOngoing ? 'is-ongoing' : ''}" onclick="startMatchForMode('${mode.id}')">
+            <div class="mode-tile-top">
+              <div class="mode-name">${esc(mode.name)}</div>
+              <span class="mode-pill">${mode.minutes}+${mode.increment}</span>
+            </div>
+            <div class="mode-record">
+              <span style="color:var(--enzo)">${e}</span>
+              <span style="opacity:.4">-</span>
+              <span style="color:var(--christian)">${c}</span>
+              <span style="font-size:.72rem;color:var(--text-muted);font-weight:600">(${fin.length})</span>
+            </div>
+            <div class="mode-white-info">${whiteLabel}</div>
+          </div>`;
+      }).join('')}
+    </div>
+  ` : `<div class="empty-state">Usá el botón <strong>＋ Nuevo modo</strong> para agregar tu primer ritmo de juego.</div>`;
+
+  main.innerHTML = `
+    ${heroBlock}
+
+    ${homeModes.length ? `<button class="btn-primary" onclick="openNewMatchSheet()"><span>＋</span> Nuevo enfrentamiento Bo7</button>` : ''}
+
+    ${ongoingHtml}
+
+    <div class="section-title">
+      <span>Modos de juego</span>
+      <div style="display:flex;gap:6px">
+        ${dbState.modes.length ? `<button class="chip" style="padding:4px 10px;font-size:.73rem" onclick="openManageModesSheet()">Archivar</button>` : ''}
+        <button class="chip" style="padding:4px 10px;font-size:.73rem" onclick="openCreateModeSheet()">＋ Nuevo</button>
+      </div>
+    </div>
+    ${modesHtml}
+  `;
+
+  if (homeModes.length) {
+    updateCarouselSlide(false);
+    attachCarouselSwipe();
+  }
+}
+
+function attachCarouselSwipe() {
+  const el = document.getElementById('heroCarouselCard');
+  if (!el) return;
+  let sx = 0, sy = 0;
+  el.addEventListener('touchstart', e => {
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      stepCarousel(dx < 0 ? 1 : -1);
+      startCarouselTimer();
+    }
+  }, { passive: true });
+}
+
+// ============================================================================
+// HISTORIAL (FILTRO SOLO ESTRELLITA ⭐ + MODOS ARCHIVADOS CON PARTIDAS)
+// ============================================================================
+function getAvailableYears() {
+  const set = new Set();
+  getActiveMatches().forEach(m => {
+    set.add(getMatchDateStr(m).slice(0, 4));
+  });
+  return Array.from(set).sort((a, b) => b.localeCompare(a));
+}
+
+function renderHistory(main) {
+  const years = getAvailableYears();
+  const visibleModes = getHistoryAndStatsModes();
+  if (histFilter.mode !== 'all' && !visibleModes.some(m => m.id === histFilter.mode)) histFilter.mode = 'all';
+  const modeChips = [{ id: 'all', name: 'Todos' }, ...visibleModes].map(m =>
+    `<button class="chip ${histFilter.mode === m.id ? 'active' : ''}" onclick="histFilter.mode='${m.id}';histFilter.page=1;renderCurrentView()">${esc(m.name)}${m.archived ? ' 📦' : ''}</button>`
+  ).join('');
+
+  const filtered = getActiveMatches().filter(m => {
+    if (histFilter.mode !== 'all' && m.modeId !== histFilter.mode) return false;
+    if (histFilter.starredOnly && !m.starred) return false;
+    const dStr = getMatchDateStr(m);
+    if (histFilter.year !== 'all' && dStr.slice(0, 4) !== String(histFilter.year)) return false;
+    if (histFilter.month !== 'all' && dStr.slice(5, 7) !== pad2(histFilter.month)) return false;
+    return true;
+  }).sort((a, b) => (getMatchChronoTs(b) - getMatchChronoTs(a)) || (b.createdAt - a.createdAt));
+
+  const pageSize = 40;
+  const shown = filtered.slice(0, histFilter.page * pageSize);
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+
+  main.innerHTML = `
+    <div class="filter-row" data-no-tab-swipe="true">
+      <button class="chip star-chip ${histFilter.starredOnly ? 'active' : ''}" onclick="histFilter.starredOnly=!histFilter.starredOnly;histFilter.page=1;renderCurrentView()" aria-label="Destacados" title="Destacados">⭐</button>
+      ${modeChips}
+    </div>
+    <div class="select-row">
+      <select onchange="histFilter.year=this.value;histFilter.page=1;renderCurrentView()">
+        <option value="all" ${histFilter.year==='all'?'selected':''}>Todos los años</option>
+        ${years.map(y => `<option value="${y}" ${String(histFilter.year)===y?'selected':''}>${y}</option>`).join('')}
+      </select>
+      <select onchange="histFilter.month=this.value;histFilter.page=1;renderCurrentView()">
+        <option value="all" ${histFilter.month==='all'?'selected':''}>Todos los meses</option>
+        ${months.map((mn, i) => `<option value="${i+1}" ${String(histFilter.month)===String(i+1)?'selected':''}>${mn}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="section-title"><span>Enfrentamientos (${filtered.length})</span></div>
+
+    ${shown.length ? shown.map(m => renderMatchCard(m)).join('') : `<div class="empty-state">No hay enfrentamientos con estos filtros todavía.</div>`}
+    ${filtered.length > shown.length ? `<button class="btn-secondary" style="width:100%" onclick="histFilter.page++;renderCurrentView()">Cargar más (${filtered.length - shown.length} restantes)</button>` : ''}
+  `;
+}
+
+function renderMatchCard(m, orderLabel = '') {
+  const mode = getModeById(m.modeId);
+  const sc = getScore(m);
+  const statusBadge = m.status === 'ongoing'
+    ? `<span class="badge badge-gold">● En curso</span>`
+    : `<span class="badge" style="color:var(--${m.winner});border-color:color-mix(in srgb,var(--${m.winner}) 40%,transparent)">🏆 ${esc(dbState.profiles[m.winner].name)}</span>`;
+  const extraBadges = [
+    orderLabel ? `<span class="badge">${esc(orderLabel)}</span>` : '',
+    m.starred ? '<span class="badge badge-gold">⭐</span>' : '',
+    isSweep40(m) ? '<span class="badge">4-0</span>' : '',
+    isComeback30(m) ? '<span class="badge badge-gold">🔥 Remontada</span>' : '',
+    (m.games || []).length > 7 ? `<span class="badge">⚡ Desempate</span>` : ''
+  ].join('');
+  const clickFn = m.status === 'ongoing' ? `openLiveMatch('${m.id}')` : `openMatchDetail('${m.id}')`;
+  const dateDisplay = formatShortDate(getMatchChronoTs(m) || m.createdAt);
+  return `
+    <div class="match-item" data-winner="${m.winner || ''}" onclick="${clickFn}">
+      <div class="match-item-top">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+          <span class="badge">${esc(mode.name)}</span>
+          ${statusBadge}
+          ${extraBadges}
+        </div>
+        <span style="font-size:.74rem;color:var(--text-muted)">${dateDisplay}</span>
+      </div>
+      <div class="match-item-score">
+        <div style="display:flex;align-items:center;gap:8px">
+          ${renderAvatar('enzo', 'avatar-sm', false)}
+          <strong>${esc(dbState.profiles.enzo.name)}</strong>
+        </div>
+        <div style="font-size:1.18rem;font-weight:900;font-family:var(--font-num)">
+          <span style="color:var(--enzo)">${sc.enzo}</span>
+          <span style="opacity:.35;margin:0 4px">-</span>
+          <span style="color:var(--christian)">${sc.christian}</span>
+          <span style="font-size:.72rem;color:var(--text-muted);font-weight:600;margin-left:5px">(${sc.draws}T)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <strong>${esc(dbState.profiles.christian.name)}</strong>
+          ${renderAvatar('christian', 'avatar-sm', false)}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ============================================================================
+// ESTADÍSTICAS (CON DRILL-DOWNS ORDENADOS CRONOLÓGICAMENTE POR FECHA)
+// ============================================================================
+function renderStats(main) {
+  const years = getAvailableYears();
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const visibleModes = getHistoryAndStatsModes();
+  if (statsFilter.mode !== 'all' && !visibleModes.some(m => m.id === statsFilter.mode)) statsFilter.mode = 'all';
+  const modeChips = [{ id: 'all', name: 'General' }, ...visibleModes].map(m =>
+    `<button class="chip ${statsFilter.mode === m.id ? 'active' : ''}" onclick="statsFilter.mode='${m.id}';renderCurrentView()">${esc(m.name)}${m.archived ? ' 📦' : ''}</button>`
+  ).join('');
+
+  const st = computeStats(statsFilter);
+  const totalM = st.enzoWins + st.christianWins;
+  const pct = (a, b) => b ? Math.round((a / b) * 100) + '%' : '0%';
+  const avg = arr => arr.length ? formatCs(Math.round(arr.reduce((x, y) => x + y, 0) / arr.length)) : '--';
+
+  const buildChampSection = (player) => {
+    const entries = Object.entries(st.champs[player]).sort((a, b) => Number(b[0]) - Number(a[0]));
+    if (!entries.length) return `<div style="font-size:.82rem;color:var(--text-muted);padding:4px 0">Sin títulos consecutivos aún</div>`;
+    return entries.map(([k, list]) => `
+      <div class="champ-row" onclick="openChampsDrilldown('${player}', ${k})">
+        <div>
+          <strong style="color:var(--${player})">${esc(champTitle(Number(k)))}</strong>
+          <div style="font-size:.74rem;color:var(--text-muted)">Tocá para ver cada uno</div>
+        </div>
+        <span class="badge badge-gold">×${list.length} ›</span>
+      </div>`).join('');
+  };
+
+  const svgChart = buildEvolutionSVG(st.evolution);
+  const hmYears = years.length ? years : [String(new Date().getFullYear())];
+  if (!hmYears.includes(String(statsFilter.heatmapYear))) statsFilter.heatmapYear = Number(hmYears[0]);
+  const heatmapHtml = buildHeatmapHTML(statsFilter.heatmapYear);
+
+  main.innerHTML = `
+    <div class="filter-row" data-no-tab-swipe="true">${modeChips}</div>
+    <div class="select-row">
+      <select onchange="statsFilter.year=this.value;renderCurrentView()">
+        <option value="all" ${statsFilter.year==='all'?'selected':''}>Histórico</option>
+        ${years.map(y => `<option value="${y}" ${String(statsFilter.year)===y?'selected':''}>${y}</option>`).join('')}
+      </select>
+      <select onchange="statsFilter.month=this.value;renderCurrentView()">
+        <option value="all" ${statsFilter.month==='all'?'selected':''}>Todos los meses</option>
+        ${months.map((mn, i) => `<option value="${i+1}" ${String(statsFilter.month)===String(i+1)?'selected':''}>${mn}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong>Marcador global (${totalM} series)</strong>
+        <span class="badge">${st.gamesTotal} partidas</span>
+      </div>
+      <div class="h2h-row">
+        <div class="h2h-player">${renderAvatar('enzo','avatar-sm')}<div class="h2h-name">${esc(dbState.profiles.enzo.name)}</div></div>
+        <div class="h2h-score"><span style="color:var(--enzo)">${st.enzoWins}</span><span class="h2h-sep">-</span><span style="color:var(--christian)">${st.christianWins}</span></div>
+        <div class="h2h-player">${renderAvatar('christian','avatar-sm')}<div class="h2h-name">${esc(dbState.profiles.christian.name)}</div></div>
+      </div>
+      <div class="prop-bar">
+        <div class="prop-enzo" style="width:${totalM?(st.enzoWins/totalM)*100:50}%;background:var(--enzo)"></div>
+        <div class="prop-christian" style="width:${totalM?(st.christianWins/totalM)*100:50}%;background:var(--christian)"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.77rem;color:var(--text-muted)">
+        <span>Partidas: <strong style="color:var(--enzo)">${st.gamesEnzo}</strong></span>
+        <span>Tablas: <strong>${st.gamesDraws}</strong></span>
+        <span>Partidas: <strong style="color:var(--christian)">${st.gamesChristian}</strong></span>
+      </div>
+    </div>
+
+    ${(() => {
+      const ann = computeAnnualStars();
+      const eStars = getDisplayStarCount('enzo');
+      const cStars = getDisplayStarCount('christian');
+      const race = ann.currentYearRace;
+      const raceText = race
+        ? (race.winner
+            ? `Líder parcial ${ann.currentYear}: <strong style="color:var(--${race.winner})">${esc(dbState.profiles[race.winner].name)}</strong> (Modos ${race.enzoModesLed}-${race.christianModesLed})`
+            : `Empate parcial en ${ann.currentYear} (Modos ${race.enzoModesLed}-${race.christianModesLed})`)
+        : `Sin series finalizadas en ${ann.currentYear} aún`;
+      const yearsBadges = (p) => {
+        const list = ann.byPlayer[p] || [];
+        return list.length
+          ? list.map(a => `<span class="badge badge-gold" style="cursor:pointer" onclick="showAnnualStarPopup(computeAnnualStars().awards.find(x=>x.year===${a.year}), true)">${renderGoldStarSVG(10)} ${a.year}</span>`).join(' ')
+          : `<span style="font-size:.75rem;color:var(--text-muted)">Sin estrellas anuales cerradas</span>`;
+      };
+      return `
+        <div class="section-title"><span>Estrellas anuales (Campeón del Año)</span></div>
+        <div class="card">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+            <div style="background:var(--card-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <strong style="color:var(--enzo)">${esc(dbState.profiles.enzo.name)}</strong>
+                <span style="display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#fde047">${renderGoldStarSVG(14)} ${eStars}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px">${yearsBadges('enzo')}</div>
+            </div>
+            <div style="background:var(--card-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <strong style="color:var(--christian)">${esc(dbState.profiles.christian.name)}</strong>
+                <span style="display:inline-flex;align-items:center;gap:4px;font-weight:900;color:#fde047">${renderGoldStarSVG(14)} ${cStars}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px">${yearsBadges('christian')}</div>
+            </div>
+          </div>
+          <div style="font-size:.77rem;color:var(--text-muted);text-align:center;padding-top:6px;border-top:1px solid var(--border)">
+            ${raceText} · <span style="opacity:.8">Se entrega al cerrar el año</span>
+          </div>
+        </div>`;
+    })()}
+
+    <div class="section-title"><span>Máximas rachas y campeonatos consecutivos</span></div>
+    <div class="stats-grid">
+      <div class="stat-card clickable" onclick="openStatDrilldown('streak','enzo')">
+        <div class="stat-label"><span>🔥 Racha ${esc(dbState.profiles.enzo.name)}</span><span>›</span></div>
+        <div class="stat-val" style="color:var(--enzo)">${st.maxStreak.enzo.len}</div>
+        <div class="stat-sub">series seguidas</div>
+      </div>
+      <div class="stat-card clickable" onclick="openStatDrilldown('streak','christian')">
+        <div class="stat-label"><span>🔥 Racha ${esc(dbState.profiles.christian.name)}</span><span>›</span></div>
+        <div class="stat-val" style="color:var(--christian)">${st.maxStreak.christian.len}</div>
+        <div class="stat-sub">series seguidas</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px;color:var(--enzo)">🏆 ${esc(dbState.profiles.enzo.name)}</div>
+      ${buildChampSection('enzo')}
+      <div style="font-weight:800;margin:14px 0 8px;color:var(--christian)">🏆 ${esc(dbState.profiles.christian.name)}</div>
+      ${buildChampSection('christian')}
+    </div>
+
+    <div class="section-title"><span>Barridas (4-0) y Remontadas (desde 0-3)</span></div>
+    <div class="stats-grid">
+      <div class="stat-card clickable" onclick="openStatDrilldown('sweeps','enzo')">
+        <div class="stat-label"><span>🧹 4-0 ${esc(dbState.profiles.enzo.name)}</span><span>›</span></div>
+        <div class="stat-val" style="color:var(--enzo)">${st.sweeps.enzo.length}</div>
+      </div>
+      <div class="stat-card clickable" onclick="openStatDrilldown('sweeps','christian')">
+        <div class="stat-label"><span>🧹 4-0 ${esc(dbState.profiles.christian.name)}</span><span>›</span></div>
+        <div class="stat-val" style="color:var(--christian)">${st.sweeps.christian.length}</div>
+      </div>
+      <div class="stat-card clickable" onclick="openStatDrilldown('comebacks','enzo')">
+        <div class="stat-label"><span>⚡ Remontadas ${esc(dbState.profiles.enzo.name)}</span><span>›</span></div>
+        <div class="stat-val" style="color:var(--enzo)">${st.comebacks.enzo.length}</div>
+      </div>
+      <div class="stat-card clickable" onclick="openStatDrilldown('comebacks','christian')">
+        <div class="stat-label"><span>⚡ Remontadas ${esc(dbState.profiles.christian.name)}</span><span>›</span></div>
+        <div class="stat-val" style="color:var(--christian)">${st.comebacks.christian.length}</div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Factor Clutch y Momentum</span></div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">🎯 7.ª decisiva (empate)</div>
+        <div class="stat-val"><span style="color:var(--enzo)">${st.clutchG7.enzo}</span> - <span style="color:var(--christian)">${st.clutchG7.christian}</span></div>
+        <div class="stat-sub">${st.clutchG7.total} jugadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">⚡ Muerte Súbita</div>
+        <div class="stat-val"><span style="color:var(--enzo)">${st.clutchTB.enzo}</span> - <span style="color:var(--christian)">${st.clutchTB.christian}</span></div>
+        <div class="stat-sub">${st.clutchTB.total} definiciones</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🚀 Ganar 1.ª partida</div>
+        <div class="stat-val">${pct(st.momentum.g1WonMatch, st.momentum.g1Total)}</div>
+        <div class="stat-sub">termina ganando la serie</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">⬜ Empezar con Blancas</div>
+        <div class="stat-val">${pct(st.momentum.whiteStarterWon, st.momentum.total)}</div>
+        <div class="stat-sub">gana el enfrentamiento</div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Rendimiento con Blancas / Negras y Reloj</span></div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">⬜ Blancas (${esc(dbState.profiles.enzo.name)})</div>
+        <div class="stat-val" style="color:var(--enzo)">${pct(st.whiteWins.enzo, st.whiteWins.enzoPlayed)}</div>
+        <div class="stat-sub">⬛ Negras: ${pct(st.blackWins.enzo, st.blackWins.enzoPlayed)}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">⬜ Blancas (${esc(dbState.profiles.christian.name)})</div>
+        <div class="stat-val" style="color:var(--christian)">${pct(st.whiteWins.christian, st.whiteWins.christianPlayed)}</div>
+        <div class="stat-sub">⬛ Negras: ${pct(st.blackWins.christian, st.blackWins.christianPlayed)}</div>
+      </div>
+      <div class="stat-card ${st.clock.agony ? 'clickable' : ''}" ${st.clock.agony ? `onclick="openMatchDetail('${st.clock.agony.match.id}')"` : ''}>
+        <div class="stat-label">⏱️ Victoria más agónica</div>
+        <div class="stat-val">${st.clock.agony ? formatCs(st.clock.agony.cs) : '--'}</div>
+        <div class="stat-sub">${st.clock.agony ? esc(dbState.profiles[st.clock.agony.player].name) + ' · Tocá ›' : 'Sin victorias por tiempo'}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">⏳ Promedio reloj sobrante</div>
+        <div class="stat-sub" style="margin-top:6px"><strong style="color:var(--enzo)">${esc(dbState.profiles.enzo.name)}:</strong> ${avg(st.clock.enzoTimes)}</div>
+        <div class="stat-sub"><strong style="color:var(--christian)">${esc(dbState.profiles.christian.name)}:</strong> ${avg(st.clock.christianTimes)}</div>
+      </div>
+    </div>
+
+    <div class="section-title"><span>Evolución histórica (Diferencial)</span></div>
+    <div class="card" data-no-tab-swipe="true">${svgChart}</div>
+
+    <div class="section-title"><span>Salón de la Fama</span></div>
+    <div class="stats-grid">
+      <div class="stat-card ${st.hof.longestMatch ? 'clickable' : ''}" ${st.hof.longestMatch ? `onclick="openMatchDetail('${st.hof.longestMatch.id}')"` : ''}>
+        <div class="stat-label">📏 Serie más larga</div>
+        <div class="stat-val">${st.hof.longestMatch ? (st.hof.longestMatch.games || []).length + ' part.' : '--'}</div>
+        <div class="stat-sub">${st.hof.longestMatch ? esc(getModeById(st.hof.longestMatch.modeId).name) : ''}</div>
+      </div>
+      <div class="stat-card ${st.hof.mostDrawsMatch ? 'clickable' : ''}" ${st.hof.mostDrawsMatch ? `onclick="openMatchDetail('${st.hof.mostDrawsMatch.id}')"` : ''}>
+        <div class="stat-label">🤝 Más tablas en serie</div>
+        <div class="stat-val">${st.hof.mostDrawsMatch ? getScore(st.hof.mostDrawsMatch).draws + ' tablas' : '--'}</div>
+        <div class="stat-sub">${st.hof.mostDrawsMatch ? esc(getModeById(st.hof.mostDrawsMatch.modeId).name) : ''}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">⚡ Racha partidas seguidas</div>
+        <div class="stat-val"><span style="color:var(--enzo)">${st.hof.maxGameStreak.enzo.len}</span> / <span style="color:var(--christian)">${st.hof.maxGameStreak.christian.len}</span></div>
+        <div class="stat-sub">Enzo / Christian</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">📅 Mejor mes</div>
+        <div class="stat-sub"><strong style="color:var(--enzo)">E:</strong> ${st.hof.bestMonth.enzo ? st.hof.bestMonth.enzo.ym + ' (' + st.hof.bestMonth.enzo.wins + ')' : '--'}</div>
+        <div class="stat-sub"><strong style="color:var(--christian)">C:</strong> ${st.hof.bestMonth.christian ? st.hof.bestMonth.christian.ym + ' (' + st.hof.bestMonth.christian.wins + ')' : '--'}</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>Mapa de calor anual</span>
+      <select style="width:auto;padding:4px 8px;font-size:.78rem" onchange="statsFilter.heatmapYear=Number(this.value);renderCurrentView()">
+        ${hmYears.map(y => `<option value="${y}" ${String(statsFilter.heatmapYear)===y?'selected':''}>${y}</option>`).join('')}
+      </select>
+    </div>
+    <div class="card" data-no-tab-swipe="true">
+      <div class="heatmap-wrap">${heatmapHtml}</div>
+    </div>
+  `;
+}
+
+function buildEvolutionSVG(points) {
+  if (points.length < 2) {
+    return `<div class="empty-state" style="padding:14px">Jugá al menos 2 enfrentamientos para ver la curva histórica.</div>`;
+  }
+  let sampled = points;
+  if (points.length > 240) {
+    const stride = (points.length - 1) / 220;
+    sampled = [];
+    for (let i = 0; i < 220; i++) sampled.push(points[Math.round(i * stride)]);
+    if (sampled[sampled.length - 1] !== points[points.length - 1]) sampled.push(points[points.length - 1]);
+  }
+  const W = 460, H = 140, pad = 16;
+  let maxAbs = 2;
+  for (const p of sampled) { const a = Math.abs(p.diff); if (a > maxAbs) maxAbs = a; }
+  const xStep = (W - 2 * pad) / (sampled.length - 1);
+  const yOf = d => (H / 2) - (d / maxAbs) * (H / 2 - pad);
+  const pathD = sampled.map((p, i) => `${i === 0 ? 'M' : 'L'}${(pad + i * xStep).toFixed(1)},${yOf(p.diff).toFixed(1)}`).join(' ');
+  const last = sampled[sampled.length - 1];
+  const color = last.diff > 0 ? 'var(--enzo)' : last.diff < 0 ? 'var(--christian)' : 'var(--text-muted)';
+  return `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+      <line x1="${pad}" y1="${H/2}" x2="${W-pad}" y2="${H/2}" stroke="var(--border-strong)" stroke-dasharray="4 4"/>
+      <path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${(pad + (sampled.length-1)*xStep).toFixed(1)}" cy="${yOf(last.diff).toFixed(1)}" r="4.5" fill="${color}"/>
+    </svg>
+    <div style="display:flex;justify-content:space-between;font-size:.74rem;color:var(--text-muted);margin-top:6px">
+      <span>+${maxAbs} ${esc(dbState.profiles.enzo.name)}</span>
+      <strong>Actual: ${last.diff > 0 ? '+' + last.diff + ' ' + esc(dbState.profiles.enzo.name) : last.diff < 0 ? '+' + Math.abs(last.diff) + ' ' + esc(dbState.profiles.christian.name) : 'Empate (0)'}</strong>
+      <span>+${maxAbs} ${esc(dbState.profiles.christian.name)}</span>
+    </div>`;
+}
+
+function buildHeatmapHTML(year) {
+  const counts = {};
+  getActiveMatches().forEach(m => {
+    (m.games || []).forEach(g => {
+      const ds = g.localDate || toLocalDateStr(g.timestamp || m.createdAt);
+      if (ds.startsWith(String(year))) counts[ds] = (counts[ds] || 0) + 1;
+    });
+  });
+  const start = new Date(year, 0, 1);
+  const end = new Date(year, 11, 31);
+  let cells = '';
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const ds = toLocalDateStr(d.getTime());
+    const n = counts[ds] || 0;
+    const lvl = n === 0 ? '' : n <= 2 ? 'hm-1' : n <= 5 ? 'hm-2' : n <= 9 ? 'hm-3' : 'hm-4';
+    cells += `<div class="hm-cell ${lvl}" title="${ds}: ${n} partidas"></div>`;
+  }
+  return `<div class="heatmap-grid">${cells}</div>`;
+}
+
+// ============================================================================
+// 7. GESTIÓN DE MODOS (SIN DUPLICADOS + ARCHIVAR / DESARCHIVAR)
+// ============================================================================
+function openSheet(html) {
+  document.getElementById('sheetBox').innerHTML = `<div class="sheet-handle"></div>` + html;
+  document.getElementById('sheetOverlay').classList.add('open');
+}
+function closeSheet() {
+  document.getElementById('sheetOverlay').classList.remove('open');
+}
+
+function openCreateModeSheet() {
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Nuevo modo de juego</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    <label class="field-label">Minutos por jugador</label>
+    <input id="newModeMin" type="number" min="0" max="180" value="3" />
+    <label class="field-label">Incremento en segundos</label>
+    <input id="newModeInc" type="number" min="0" max="60" value="1" />
+    <label class="field-label">Nombre visible (opcional)</label>
+    <input id="newModeName" type="text" placeholder="Si lo dejás vacío será ej: 3+1" />
+    <button class="btn-primary" style="margin-top:16px" onclick="saveNewMode()">Crear modo</button>
+  `);
+}
+
+async function saveNewMode() {
+  const min = Math.max(0, parseInt(document.getElementById('newModeMin').value, 10) || 0);
+  const inc = Math.max(0, parseInt(document.getElementById('newModeInc').value, 10) || 0);
+  if (min === 0 && inc === 0) {
+    showToast('Ingresá al menos 1 minuto o 1 segundo de incremento');
+    return;
+  }
+  const rawName = document.getElementById('newModeName').value.trim();
+  const name = rawName || `${min}+${inc}`;
+  const normName = name.toLowerCase();
+
+  // Validación anti-duplicados (por tiempo+incremento o por nombre)
+  const dup = dbState.modes.find(m =>
+    (Number(m.minutes) === min && Number(m.increment) === inc) ||
+    String(m.name || '').trim().toLowerCase() === normName
+  );
+  if (dup) {
+    if (dup.archived) {
+      dup.archived = false;
+      dup.updatedAt = Date.now();
+      closeSheet();
+      await persistLocalDB({ meta: true });
+      renderCurrentView();
+      showToast(`El modo ${dup.name} estaba archivado y fue restaurado`);
+      return;
+    }
+    showToast(`El modo ${dup.name} (${dup.minutes}+${dup.increment}) ya existe`);
+    return;
+  }
+
+  const now = Date.now();
+  const canonicalId = `mode_${min}_${inc}`;
+  const id = dbState.modes.some(m => m.id === canonicalId) ? uid('mode') : canonicalId;
+  dbState.modes.push({
+    id,
+    name,
+    minutes: min,
+    increment: inc,
+    archived: false,
+    createdAt: now,
+    updatedAt: now
+  });
+  closeSheet();
+  await persistLocalDB({ meta: true });
+  renderCurrentView();
+  showToast(`Modo ${name} creado`);
+}
+
+function openManageModesSheet() {
+  const rows = dbState.modes.map(m => {
+    const count = getActiveMatches().filter(x => x.modeId === m.id && x.status === 'finished').length;
+    const isArch = Boolean(m.archived);
+    return `
+      <div class="champ-row" style="cursor:default">
+        <div>
+          <strong>${esc(m.name)}</strong> <span class="badge">${m.minutes}+${m.increment}</span>
+          <div style="font-size:.74rem;color:var(--text-muted)">
+            ${count} ${count === 1 ? 'serie jugada' : 'series jugadas'} · ${isArch ? 'Archivado' : 'Visible en Inicio'}
+          </div>
+        </div>
+        <button class="btn-secondary" style="padding:7px 11px;font-size:.76rem" onclick="toggleArchiveMode('${m.id}', true)">
+          ${isArch ? 'Desarchivar' : 'Archivar'}
+        </button>
+      </div>`;
+  }).join('');
+
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Gestionar modos de juego</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    <p style="font-size:.82rem;color:var(--text-muted);margin-top:0">
+      Al archivar un modo deja de aparecer en el Inicio, pero todo su historial y estadísticas se mantienen intactos si tiene enfrentamientos jugados.
+    </p>
+    ${rows || `<div class="empty-state">No hay modos creados aún.</div>`}
+  `);
+}
+
+async function toggleArchiveMode(modeId, fromSheet = false) {
+  const m = dbState.modes.find(x => x.id === modeId);
+  if (!m) return;
+  if (!m.archived && getOngoingMatchForMode(modeId)) {
+    showToast('Terminá primero el enfrentamiento en curso de este modo');
+    return;
+  }
+  m.archived = !m.archived;
+  m.updatedAt = Date.now();
+  await persistLocalDB({ meta: true });
+  if (fromSheet) openManageModesSheet();
+  if (document.getElementById('settingsScreen').classList.contains('open')) renderSettings();
+  renderCurrentView();
+  showToast(m.archived ? `Modo ${m.name} archivado` : `Modo ${m.name} visible nuevamente`);
+}
+
+// ============================================================================
+// 8. CREAR ENFRENTAMIENTOS (MAX 1 EN CURSO POR MODO) Y PANTALLA EN VIVO BO7
+// ============================================================================
+function openNewMatchSheet() {
+  const homeModes = getHomeModes();
+  if (!homeModes.length) {
+    showToast('Primero creá un modo de juego');
+    openCreateModeSheet();
+    return;
+  }
+  const list = homeModes.map(m => {
+    const ongoing = getOngoingMatchForMode(m.id);
+    const nw = getNextWhiteForMode(m.id);
+    const info = ongoing
+      ? '● Ya hay una serie en curso (tocá para retomarla)'
+      : (nw ? `Empieza con Blancas: ${dbState.profiles[nw].name}` : 'Primera serie: elegís quién empieza con Blancas');
+    return `
+      <div class="champ-row" onclick="closeSheet();startMatchForMode('${m.id}')">
+        <div>
+          <strong>${esc(m.name)}</strong>
+          <div style="font-size:.75rem;color:${ongoing ? 'var(--gold)' : 'var(--text-muted)'}">${esc(info)}</div>
+        </div>
+        <span class="badge">${ongoing ? 'Retomar ›' : `${m.minutes}+${m.increment} ›`}</span>
+      </div>`;
+  }).join('');
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Elegir modo de juego</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    ${list}
+  `);
+}
+
+function startMatchForMode(modeId) {
+  // Bloquear dos series simultáneas del MISMO modo (solo permite simultáneas de modos distintos)
+  const existingOngoing = getOngoingMatchForMode(modeId);
+  if (existingOngoing) {
+    showToast(`Ya hay una serie en curso en ${getModeById(modeId).name}. Retomando…`);
+    openLiveMatch(existingOngoing.id);
+    return;
+  }
+  const nextW = getNextWhiteForMode(modeId);
+  if (!nextW) {
+    const mode = getModeById(modeId);
+    openSheet(`
+      <div class="sheet-header">
+        <div class="sheet-title">Primer duelo en ${esc(mode.name)}</div>
+        <button class="icon-btn" onclick="closeSheet()">✕</button>
+      </div>
+      <p style="font-size:.88rem;color:var(--text-muted);margin-top:0">
+        Elegí quién empieza con <strong>Blancas</strong> en la primera partida. A partir de la próxima serie en ${esc(mode.name)}, la app alternará automáticamente para siempre.
+      </p>
+      <div class="live-actions">
+        <button class="live-btn" style="background:var(--enzo)" onclick="createMatch('${modeId}','enzo')">⬜ ${esc(dbState.profiles.enzo.name)}</button>
+        <button class="live-btn" style="background:var(--christian)" onclick="createMatch('${modeId}','christian')">⬜ ${esc(dbState.profiles.christian.name)}</button>
+      </div>
+    `);
+  } else {
+    createMatch(modeId, nextW);
+  }
+}
+
+async function createMatch(modeId, starterWhite) {
+  // Doble guardia por seguridad
+  const existingOngoing = getOngoingMatchForMode(modeId);
+  if (existingOngoing) {
+    closeSheet();
+    openLiveMatch(existingOngoing.id);
+    return;
+  }
+  closeSheet();
+  const now = Date.now();
+  const match = {
+    id: uid('match'),
+    modeId,
+    starterWhite,
+    status: 'ongoing',
+    winner: null,
+    starred: false,
+    deleted: false,
+    deletedAt: null,
+    createdAt: now,
+    createdLocalDate: toLocalDateStr(now),
+    finishedAt: null,
+    updatedAt: now,
+    games: []
+  };
+  dbState.matches.push(match);
+  await persistLocalDB({ matchId: match.id });
+  renderCurrentView();
+  openLiveMatch(match.id);
+}
+
+function openLiveMatch(matchId) {
+  activeLiveMatchId = matchId;
+  document.getElementById('liveScreen').classList.add('open');
+  renderLiveMatch(matchId);
+}
+
+function closeLiveMatch() {
+  document.getElementById('liveScreen').classList.remove('open');
+  activeLiveMatchId = null;
+  renderCurrentView();
+}
+
+function confirmCancelEmptyMatch(matchId) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m || (m.games || []).length > 0) return;
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Cancelar enfrentamiento vacío</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    <p style="font-size:.88rem;color:var(--text-muted);margin-top:0">
+      Todavía no se jugó ninguna partida. Se moverá a la Papelera y el turno de Blancas volverá a quedar intacto.
+    </p>
+    <button class="btn-primary" style="background:var(--danger)" onclick="moveMatchToTrash('${matchId}')">Sí, cancelar</button>
+  `);
+}
+
+function renderLiveMatch(matchId) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  const el = document.getElementById('liveScreen');
+  if (!m) { closeLiveMatch(); return; }
+  const mode = getModeById(m.modeId);
+  const sc = getScore(m);
+  const nextIdx = (m.games || []).length;
+  const nextWhite = getGameWhite(m, nextIdx);
+  const nextBlack = nextWhite === 'enzo' ? 'christian' : 'enzo';
+  const stakes = getStakesBanner(m.modeId);
+
+  const slotsCount = Math.max(7, nextIdx + (m.status === 'ongoing' ? 1 : 0));
+  let pills = '';
+  for (let i = 0; i < slotsCount; i++) {
+    const g = m.games[i];
+    const isTB = i >= 7;
+    if (g) {
+      const bg = g.result === 'enzo' ? 'var(--enzo)' : g.result === 'christian' ? 'var(--christian)' : 'var(--card-2)';
+      const txt = g.result === 'enzo' ? 'E' : g.result === 'christian' ? 'C' : '½';
+      pills += `<div class="g-pill ${isTB ? 'tb' : ''}" style="background:${bg};color:#fff;cursor:pointer" onclick="openGameSheet('${m.id}', null, '${g.id}')" title="Editar partida ${i+1}">${txt}</div>`;
+    } else {
+      pills += `<div class="g-pill ${i === nextIdx && m.status === 'ongoing' ? 'current' : ''} ${isTB ? 'tb' : ''}">${isTB ? '⚡' : i + 1}</div>`;
+    }
+  }
+
+  const gamesLog = (m.games || []).map((g, idx) => renderGameRow(m, g, idx, true)).join('');
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="closeLiveMatch()">‹</button>
+      <div style="text-align:center">
+        <div style="font-weight:800">${esc(mode.name)} · Mejor de 7</div>
+        <div style="font-size:.74rem;color:var(--text-muted)">${m.status === 'finished' ? 'Finalizado' : (nextIdx >= 7 ? '⚡ Muerte Súbita' : 'Partida ' + (nextIdx + 1) + ' de 7')}</div>
+      </div>
+      <button class="icon-btn" onclick="toggleMatchStar('${m.id}')">${m.starred ? '⭐' : '☆'}</button>
+    </div>
+    <div style="padding:16px;max-width:560px;margin:0 auto;width:100%">
+      ${stakes && m.status === 'ongoing' ? `<div class="stakes-banner">🏆 ${esc(stakes)}</div>` : ''}
+
+      <div class="card">
+        <div class="h2h-row">
+          <div class="h2h-player">${renderAvatar('enzo')}<div class="h2h-name">${esc(dbState.profiles.enzo.name)}</div></div>
+          <div class="h2h-score-wrap">
+            <div class="h2h-score"><span style="color:var(--enzo)">${sc.enzo}</span><span class="h2h-sep">-</span><span style="color:var(--christian)">${sc.christian}</span></div>
+            <div class="h2h-total">${sc.draws} tablas</div>
+          </div>
+          <div class="h2h-player">${renderAvatar('christian')}<div class="h2h-name">${esc(dbState.profiles.christian.name)}</div></div>
+        </div>
+        <div class="bo7-pills">${pills}</div>
+
+        ${m.status === 'ongoing' ? `
+          <div style="display:flex;justify-content:center;gap:14px;font-size:.82rem;margin-top:8px;padding:8px;border-radius:10px;background:var(--card-2)">
+            <span>⬜ Blancas: <strong style="color:var(--${nextWhite})">${esc(dbState.profiles[nextWhite].name)}</strong></span>
+            <span>⬛ Negras: <strong style="color:var(--${nextBlack})">${esc(dbState.profiles[nextBlack].name)}</strong></span>
+          </div>
+          <div class="live-actions">
+            <button class="live-btn" style="background:var(--enzo)" onclick="openGameSheet('${m.id}','enzo')">
+              <span>🏆 Ganó ${esc(dbState.profiles.enzo.name)}</span>
+              <span style="font-size:.74rem;opacity:.85">${nextWhite === 'enzo' ? 'con Blancas' : 'con Negras'}</span>
+            </button>
+            <button class="live-btn" style="background:var(--christian)" onclick="openGameSheet('${m.id}','christian')">
+              <span>🏆 Ganó ${esc(dbState.profiles.christian.name)}</span>
+              <span style="font-size:.74rem;opacity:.85">${nextWhite === 'christian' ? 'con Blancas' : 'con Negras'}</span>
+            </button>
+            <button class="live-btn live-btn-draw" onclick="openGameSheet('${m.id}','draw')">🤝 Tablas</button>
+          </div>
+        ` : `
+          <div style="text-align:center;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--${m.winner}) 16%,var(--card-2));margin-top:10px">
+            <div style="font-size:1.05rem;font-weight:900;color:var(--${m.winner})">🏆 ¡Ganador: ${esc(dbState.profiles[m.winner].name)}!</div>
+            <div style="font-size:.78rem;color:var(--text-muted);margin-top:3px">Serie finalizada · Volvé al inicio cuando quieras</div>
+            <button class="btn-primary" style="margin-top:12px;padding:11px" onclick="acceptVictoryAndGoHome()">Volver al Inicio</button>
+          </div>
+        `}
+      </div>
+
+      ${gamesLog ? `<div class="section-title"><span>Partidas jugadas (tocá para editar)</span></div>${gamesLog}` : ''}
+      ${(m.status === 'ongoing' && (m.games || []).length === 0) ? `
+        <button class="btn-secondary" style="width:100%;margin-top:14px;color:var(--text-muted)" onclick="confirmCancelEmptyMatch('${m.id}')">
+          Cancelar enfrentamiento (0 partidas)
+        </button>
+      ` : ''}
+      ${isEditorUnlocked() ? `
+        <button class="btn-secondary" style="width:100%;margin-top:10px;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)" onclick="confirmMoveToTrash('${m.id}')">
+          Mover enfrentamiento a la Papelera
+        </button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderGameRow(match, g, idx, allowEdit) {
+  const w = g.white || getGameWhite(match, idx);
+  const resText = g.result === 'draw'
+    ? `🤝 Tablas (${esc(g.reason || 'Acuerdo mutuo')})`
+    : `🏆 ${esc(dbState.profiles[g.result].name)} · ${g.reason === 'mate' ? 'Jaque mate' : g.reason === 'abandon' ? 'Abandono' : 'Tiempo (' + formatCs(g.timeLeftCs) + ')'}`;
+  const clickAttr = allowEdit ? `onclick="openGameSheet('${match.id}', null, '${g.id}')"` : '';
+  return `
+    <div class="match-item" ${clickAttr} style="padding:11px 13px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="font-weight:700;font-size:.89rem">#${idx + 1} ${idx >= 7 ? '⚡' : ''} · ${resText}</div>
+        <span style="font-size:.72rem;color:var(--text-muted)">${formatDateTime(g.timestamp)}</span>
+      </div>
+      <div style="font-size:.75rem;color:var(--text-muted);margin-top:4px;display:flex;justify-content:space-between;gap:8px">
+        <span>⬜ ${esc(dbState.profiles[w].name)} vs ⬛ ${esc(dbState.profiles[w === 'enzo' ? 'christian' : 'enzo'].name)}</span>
+        ${g.note ? `<span>📝 ${esc(g.note)}</span>` : ''}
+      </div>
+    </div>`;
+}
+
+// ============================================================================
+// POP-UP ÉPICO DE FIN DE ENFRENTAMIENTO (REVISIÓN / ACEPTAR -> INICIO)
+// ============================================================================
+function showVictoryPopup(match) {
+  const w = match.winner;
+  if (!w) return;
+  const sc = getScore(match);
+  const mode = getModeById(match.modeId);
+  const prof = dbState.profiles[w];
+  const streak = getCurrentModeStreak(match.modeId);
+
+  const badges = [];
+  badges.push(`<span class="badge">${esc(mode.name)}</span>`);
+  if (isSweep40(match)) badges.push(`<span class="badge badge-gold">🧹 Barrida 4-0</span>`);
+  if (isComeback30(match)) badges.push(`<span class="badge badge-gold">🔥 Remontada épica 0-3</span>`);
+  if ((match.games || []).length > 7) badges.push(`<span class="badge badge-gold">⚡ Muerte Súbita</span>`);
+  if (streak.winner === w && streak.count >= 2) {
+    badges.push(`<span class="badge badge-gold">👑 ${esc(champTitle(streak.count))} en ${esc(mode.name)}</span>`);
+  }
+
+  const modal = document.getElementById('victoryModal');
+  modal.innerHTML = `
+    <div class="victory-glow" style="background:${prof.color}"></div>
+    <div class="victory-crown">👑</div>
+    <div style="display:flex;justify-content:center;margin-bottom:10px">${renderAvatar(w, 'avatar-lg')}</div>
+    <div style="font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)">Serie finalizada</div>
+    <div style="font-size:1.45rem;font-weight:900;color:${prof.color};margin:4px 0 8px;font-family:var(--font-display)">¡Ganó ${esc(prof.name)}!</div>
+    <div class="h2h-score" style="justify-content:center;margin:4px 0">
+      <span style="color:var(--enzo)">${sc.enzo}</span>
+      <span class="h2h-sep">-</span>
+      <span style="color:var(--christian)">${sc.christian}</span>
+    </div>
+    <div style="font-size:.8rem;color:var(--text-muted)">${sc.played} partidas jugadas · ${sc.draws} tablas</div>
+    <div class="victory-badges">${badges.join('')}</div>
+    <div class="victory-actions">
+      <button class="btn-secondary" onclick="closeVictoryPopup()">Revisión</button>
+      <button class="btn-primary" style="padding:12px" onclick="acceptVictoryAndGoHome()">Aceptar</button>
+    </div>
+  `;
+  document.getElementById('victoryOverlay').classList.add('open');
+}
+
+function closeVictoryPopup() {
+  document.getElementById('victoryOverlay').classList.remove('open');
+}
+
+function acceptVictoryAndGoHome() {
+  closeVictoryPopup();
+  document.getElementById('liveScreen').classList.remove('open');
+  activeLiveMatchId = null;
+  activeTab = 'home';
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ============================================================================
+// REGISTRO / EDICIÓN DE PARTIDA (3 BOTONES DIRECTOS PARA ¿CÓMO GANÓ?)
+// ============================================================================
+function selectWinReason(reason) {
+  document.getElementById('gWinReason').value = reason;
+  document.querySelectorAll('.win-reason-opt').forEach(b => b.classList.toggle('active', b.dataset.val === reason));
+  document.getElementById('gTimeBlock').style.display = reason === 'time' ? 'block' : 'none';
+}
+
+function selectDrawReason(reason) {
+  document.getElementById('gDrawReason').value = reason;
+  document.querySelectorAll('.draw-reason-opt').forEach(b => b.classList.toggle('active', b.dataset.val === reason));
+}
+
+function openGameSheet(matchId, presetResult = null, editGameId = null) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m) return;
+  if (editGameId && m.status === 'finished' && !isEditorUnlocked()) {
+    showToast('Activá el Modo Editor en Ajustes para editar series finalizadas');
+    return;
+  }
+  const existing = editGameId ? (m.games || []).find(g => g.id === editGameId) : null;
+  const result = existing ? existing.result : (presetResult || 'enzo');
+  const winReason = (existing && existing.result !== 'draw') ? (existing.reason || 'mate') : 'mate';
+  const drawReason = (existing && existing.result === 'draw') ? (existing.reason || 'Acuerdo mutuo') : 'Acuerdo mutuo';
+  const cs = existing && typeof existing.timeLeftCs === 'number' ? existing.timeLeftCs : 0;
+  const minVal = Math.floor(cs / 6000);
+  const secVal = Math.floor((cs % 6000) / 100);
+  const centVal = cs % 100;
+  const dtVal = toLocalDatetimeInput(existing ? existing.timestamp : Date.now());
+  const noteVal = existing ? (existing.note || '') : '';
+
+  const drawReasons = ['Acuerdo mutuo', 'Ahogado', 'Repetición triple', 'Material insuficiente', 'Regla de 50 jugadas', 'Tiempo vs material'];
+
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">${existing ? 'Editar partida' : (result === 'draw' ? 'Registrar Tablas' : 'Victoria de ' + esc(dbState.profiles[result].name))}</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+
+    ${existing ? `
+      <label class="field-label">Resultado</label>
+      <select id="gResult" onchange="refreshGameSheetFields()">
+        <option value="enzo" ${result==='enzo'?'selected':''}>Ganó ${esc(dbState.profiles.enzo.name)}</option>
+        <option value="christian" ${result==='christian'?'selected':''}>Ganó ${esc(dbState.profiles.christian.name)}</option>
+        <option value="draw" ${result==='draw'?'selected':''}>Tablas</option>
+      </select>
+    ` : `<input type="hidden" id="gResult" value="${result}" />`}
+
+    <div id="gWinBlock" style="display:${result==='draw'?'none':'block'}">
+      <label class="field-label">¿Cómo ganó?</label>
+      <input type="hidden" id="gWinReason" value="${winReason}" />
+      <div class="reason-grid-3">
+        <button type="button" class="reason-btn win-reason-opt ${winReason==='mate'?'active':''}" data-val="mate" onclick="selectWinReason('mate')">
+          <span class="r-ico">♛</span>
+          <span>Mate</span>
+        </button>
+        <button type="button" class="reason-btn win-reason-opt ${winReason==='time'?'active':''}" data-val="time" onclick="selectWinReason('time')">
+          <span class="r-ico">⏱️</span>
+          <span>Tiempo</span>
+        </button>
+        <button type="button" class="reason-btn win-reason-opt ${winReason==='abandon'?'active':''}" data-val="abandon" onclick="selectWinReason('abandon')">
+          <span class="r-ico">🏳️</span>
+          <span>Abandono</span>
+        </button>
+      </div>
+      <div id="gTimeBlock" style="display:${winReason==='time'?'block':'none'}">
+        <label class="field-label">Tiempo sobrante del ganador (min / seg / cent)</label>
+        <div class="time-inputs">
+          <input id="gMin" type="number" min="0" max="180" value="${minVal}" placeholder="Min" />
+          <input id="gSec" type="number" min="0" max="59" value="${secVal}" placeholder="Seg" />
+          <input id="gCent" type="number" min="0" max="99" value="${centVal}" placeholder="Cent" />
+        </div>
+      </div>
+    </div>
+
+    <div id="gDrawBlock" style="display:${result==='draw'?'block':'none'}">
+      <label class="field-label">Motivo de las tablas</label>
+      <input type="hidden" id="gDrawReason" value="${esc(drawReason)}" />
+      <div class="reason-grid-2">
+        ${drawReasons.map(r => `
+          <button type="button" class="reason-btn draw-opt draw-reason-opt ${drawReason===r?'active':''}" data-val="${esc(r)}" onclick="selectDrawReason('${esc(r)}')">
+            ${esc(r)}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <button type="button" class="collapse-toggle" onclick="const b=document.getElementById('gExtraBody');b.classList.toggle('open');this.querySelector('span:last-child').textContent=b.classList.contains('open')?'▴':'▾'">
+      <span>Más opciones</span>
+      <span>▾</span>
+    </button>
+    <div id="gExtraBody" class="collapse-body">
+      <label class="field-label" style="margin-top:0">Nota breve</label>
+      <input id="gNote" type="text" maxlength="120" value="${esc(noteVal)}" placeholder="Ej: Sacrificio de dama..." />
+      <label class="field-label">Fecha y hora de la partida</label>
+      <input id="gDateTime" type="datetime-local" value="${dtVal}" />
+    </div>
+
+    <button class="btn-primary" style="margin-top:16px" onclick="saveGame('${matchId}', '${editGameId || ''}')">
+      ${existing ? 'Guardar cambios' : 'Confirmar partida'}
+    </button>
+  `);
+}
+
+function refreshGameSheetFields() {
+  const r = document.getElementById('gResult').value;
+  document.getElementById('gWinBlock').style.display = r === 'draw' ? 'none' : 'block';
+  document.getElementById('gDrawBlock').style.display = r === 'draw' ? 'block' : 'none';
+}
+
+async function saveGame(matchId, editGameId) {
+  if (savingGameLock) return;
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m) return;
+  if (!editGameId && m.status === 'finished') {
+    closeSheet();
+    showToast('Este enfrentamiento ya finalizó');
+    return;
+  }
+  savingGameLock = true;
+  try {
+  const wasOngoing = m.status === 'ongoing';
+  const result = document.getElementById('gResult').value;
+  const reason = result === 'draw'
+    ? document.getElementById('gDrawReason').value
+    : document.getElementById('gWinReason').value;
+
+  let timeLeftCs = null;
+  if (result !== 'draw' && reason === 'time') {
+    const mn = Math.max(0, parseInt(document.getElementById('gMin').value, 10) || 0);
+    const sc = Math.min(59, Math.max(0, parseInt(document.getElementById('gSec').value, 10) || 0));
+    const ct = Math.min(99, Math.max(0, parseInt(document.getElementById('gCent').value, 10) || 0));
+    timeLeftCs = mn * 6000 + sc * 100 + ct;
+  }
+
+  const dtStr = document.getElementById('gDateTime').value;
+  const ts = dtStr ? new Date(dtStr).getTime() : Date.now();
+  const safeTs = isNaN(ts) ? Date.now() : ts;
+  const note = document.getElementById('gNote').value.trim();
+  const now = Date.now();
+
+  if (editGameId) {
+    const g = (m.games || []).find(x => x.id === editGameId);
+    if (g) {
+      g.result = result;
+      g.reason = reason;
+      g.timeLeftCs = timeLeftCs;
+      g.note = note;
+      g.timestamp = safeTs;
+      g.localDate = toLocalDateStr(safeTs);
+      g.updatedAt = now;
+    }
+  } else {
+    const order = (m.games || []).length + 1;
+    m.games.push({
+      id: uid('game'),
+      order,
+      white: getGameWhite(m, order - 1),
+      result,
+      reason,
+      timeLeftCs,
+      note,
+      timestamp: safeTs,
+      localDate: toLocalDateStr(safeTs),
+      updatedAt: now
+    });
+  }
+
+  m.updatedAt = now;
+  evaluateMatchStatus(m);
+  closeSheet();
+  await persistLocalDB({ matchId: m.id });
+  if (document.getElementById('liveScreen').classList.contains('open')) renderLiveMatch(m.id);
+  if (document.getElementById('detailScreen').classList.contains('open')) openMatchDetail(m.id);
+  renderCurrentView();
+
+  // Si la serie acaba de concluir, mostrar el pop-up épico con Revisión / Aceptar
+  if (wasOngoing && m.status === 'finished') {
+    showVictoryPopup(m);
+  }
+  } finally {
+    savingGameLock = false;
+  }
+}
+
+async function toggleMatchStar(matchId) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m) return;
+  m.starred = !m.starred;
+  m.updatedAt = Date.now();
+  await persistLocalDB({ matchId: m.id });
+  if (document.getElementById('liveScreen').classList.contains('open')) renderLiveMatch(m.id);
+  if (document.getElementById('detailScreen').classList.contains('open')) openMatchDetail(m.id);
+  renderCurrentView();
+}
+
+// ============================================================================
+// 9. DETALLE Y DRILL-DOWNS (ORDENADOS ESTRICTAMENTE POR FECHA)
+// ============================================================================
+function closeDetailScreen() {
+  document.getElementById('detailScreen').classList.remove('open');
+  activeDetailMatchId = null;
+}
+
+function openMatchDetail(matchId) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m) return;
+  activeDetailMatchId = matchId;
+  const mode = getModeById(m.modeId);
+  const sc = getScore(m);
+  const canEdit = isEditorUnlocked();
+
+  const el = document.getElementById('detailScreen');
+  el.classList.add('open');
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="closeDetailScreen()">‹</button>
+      <div style="text-align:center">
+        <div style="font-weight:800">${esc(mode.name)} · ${formatShortDate(getMatchChronoTs(m) || m.createdAt)}</div>
+        <div style="font-size:.74rem;color:var(--text-muted)">${m.status === 'finished' ? 'Ganó ' + esc(dbState.profiles[m.winner].name) : 'En curso'}</div>
+      </div>
+      <button class="icon-btn" onclick="toggleMatchStar('${m.id}')">${m.starred ? '⭐' : '☆'}</button>
+    </div>
+    <div style="padding:16px;max-width:560px;margin:0 auto;width:100%">
+      <div class="card">
+        <div class="h2h-row">
+          <div class="h2h-player">${renderAvatar('enzo')}<div class="h2h-name">${esc(dbState.profiles.enzo.name)}</div></div>
+          <div class="h2h-score-wrap">
+            <div class="h2h-score"><span style="color:var(--enzo)">${sc.enzo}</span><span class="h2h-sep">-</span><span style="color:var(--christian)">${sc.christian}</span></div>
+            <div class="h2h-total">${sc.draws} tablas · ${(m.games||[]).length} partidas</div>
+          </div>
+          <div class="h2h-player">${renderAvatar('christian')}<div class="h2h-name">${esc(dbState.profiles.christian.name)}</div></div>
+        </div>
+        <div style="text-align:center;font-size:.78rem;color:var(--text-muted);margin-top:10px">
+          Inicio con Blancas: <strong>${esc(dbState.profiles[m.starterWhite].name)}</strong>
+        </div>
+      </div>
+
+      ${m.status === 'ongoing' ? `<button class="btn-primary" style="margin-bottom:12px;padding:12px" onclick="closeDetailScreen();openLiveMatch('${m.id}')">▶ Retomar serie en vivo</button>` : ''}
+      <div class="section-title"><span>Registro de partidas ${canEdit ? '(tocá para editar)' : ''}</span></div>
+      ${(m.games || []).map((g, idx) => renderGameRow(m, g, idx, canEdit)).join('')}
+
+      ${canEdit ? `
+        <button class="btn-secondary" style="width:100%;margin-top:14px;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)" onclick="confirmMoveToTrash('${m.id}')">
+          Mover enfrentamiento a la Papelera
+        </button>
+      ` : ''}
+    </div>
+  `;
+}
+
+function openStatDrilldown(kind, player) {
+  const st = computeStats(statsFilter);
+  const pName = dbState.profiles[player].name;
+  let title = '';
+  let list = [];
+  if (kind === 'streak') {
+    title = `Máxima racha de ${pName} (${st.maxStreak[player].len})`;
+    list = [...st.maxStreak[player].matches];
+  } else if (kind === 'sweeps') {
+    title = `Barridas 4-0 de ${pName}`;
+    list = [...st.sweeps[player]];
+  } else if (kind === 'comebacks') {
+    title = `Remontadas 0-3 de ${pName}`;
+    list = [...st.comebacks[player]];
+  }
+  // Orden cronológico exacto por fecha real (de la 1.ª a la última)
+  list.sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+
+  const el = document.getElementById('detailScreen');
+  el.classList.add('open');
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="closeDetailScreen()">‹</button>
+      <div style="font-weight:800;font-size:.95rem">${esc(title)}</div>
+      <div style="width:38px"></div>
+    </div>
+    <div style="padding:16px;max-width:560px;margin:0 auto;width:100%">
+      ${list.length ? list.map((m, idx) => renderMatchCard(m, kind === 'streak' ? `#${idx + 1}` : '')).join('') : `<div class="empty-state">Sin enfrentamientos en esta categoría.</div>`}
+    </div>
+  `;
+}
+
+function openChampsDrilldown(player, k) {
+  const st = computeStats(statsFilter);
+  const list = [...((st.champs[player] && st.champs[player][k]) || [])];
+  // Ordenar cada campeonato por fecha de inicio
+  list.sort((a, b) => getMatchChronoTs(a.matches[0]) - getMatchChronoTs(b.matches[0]));
+
+  const el = document.getElementById('detailScreen');
+  el.classList.add('open');
+  const blocks = list.map((run, idx) => {
+    const ordered = [...run.matches].sort((a, b) => (getMatchChronoTs(a) - getMatchChronoTs(b)) || (a.createdAt - b.createdAt));
+    const mode = getModeById(run.modeId);
+    const firstDate = formatShortDate(getMatchChronoTs(ordered[0]));
+    const lastDate = formatShortDate(getMatchChronoTs(ordered[ordered.length - 1]));
+    return `
+      <div class="card" style="border-left:4px solid var(--${player})">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
+          <strong>#${idx + 1} · ${esc(champTitle(k))} en ${esc(mode.name)}</strong>
+          <span class="badge">${firstDate} — ${lastDate}</span>
+        </div>
+        ${ordered.map((m, mi) => renderMatchCard(m, `${mi + 1}/${k}`)).join('')}
+      </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="closeDetailScreen()">‹</button>
+      <div style="font-weight:800;font-size:.95rem">${esc(champTitle(k))}s de ${esc(dbState.profiles[player].name)}</div>
+      <div style="width:38px"></div>
+    </div>
+    <div style="padding:16px;max-width:560px;margin:0 auto;width:100%">
+      ${blocks || `<div class="empty-state">Sin registros.</div>`}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 10. MODO EDITOR (3 MINUTOS + ORACIÓN) Y PAPELERA NO BORRABLE
+// ============================================================================
+function isEditorUnlocked() {
+  return Date.now() < editorUnlockedUntil;
+}
+
+function openEditorUnlockFlow() {
+  if (isEditorUnlocked()) {
+    editorUnlockedUntil = 0;
+    clearInterval(editorCountdownTimer);
+    renderSettings();
+    showToast('Modo Editor desactivado');
+    return;
+  }
+  const phrases = [
+    'confirmo activar modo editor',
+    'entiendo que voy a editar datos',
+    'proteger historial de ajedrez'
+  ];
+  const target = phrases[Math.floor(Math.random() * phrases.length)];
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Activar Modo Editor (3 min)</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    <p style="font-size:.86rem;color:var(--text-muted);margin-top:0">
+      El Modo Editor habilita editar partidas de series finalizadas y mover series a la Papelera durante <strong>3 minutos</strong>. Luego se desactiva automáticamente.
+    </p>
+    <div style="padding:10px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-weight:800;text-align:center;margin:10px 0">
+      ${esc(target)}
+    </div>
+    <label class="field-label">Escribí exactamente la oración de arriba</label>
+    <input id="editorPhraseInput" type="text" autocomplete="off" placeholder="Escribí la oración aquí..." />
+    <button class="btn-primary" style="margin-top:14px" onclick="verifyEditorPhrase('${esc(target)}')">Desbloquear por 3 minutos</button>
+  `);
+}
+
+function verifyEditorPhrase(target) {
+  const val = document.getElementById('editorPhraseInput').value.trim().toLowerCase();
+  if (val !== target.toLowerCase()) {
+    showToast('La oración no coincide');
+    return;
+  }
+  editorUnlockedUntil = Date.now() + 180000;
+  closeSheet();
+  clearInterval(editorCountdownTimer);
+  editorCountdownTimer = setInterval(() => {
+    if (!isEditorUnlocked()) {
+      clearInterval(editorCountdownTimer);
+      if (document.getElementById('settingsScreen').classList.contains('open')) renderSettings();
+      if (activeDetailMatchId && document.getElementById('detailScreen').classList.contains('open')) openMatchDetail(activeDetailMatchId);
+      if (activeLiveMatchId && document.getElementById('liveScreen').classList.contains('open')) renderLiveMatch(activeLiveMatchId);
+      showToast('Modo Editor desactivado automáticamente');
+    } else if (document.getElementById('settingsScreen').classList.contains('open')) {
+      const lbl = document.getElementById('editorCountdownLbl');
+      if (lbl) {
+        const sec = Math.ceil((editorUnlockedUntil - Date.now()) / 1000);
+        lbl.textContent = `Activo (${Math.floor(sec/60)}:${pad2(sec%60)})`;
+      }
+    }
+  }, 1000);
+  renderSettings();
+  showToast('Modo Editor activo por 3 minutos');
+}
+
+function confirmMoveToTrash(matchId) {
+  if (!isEditorUnlocked()) { showToast('Modo Editor vencido'); return; }
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Confirmación 1 de 2</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    <p style="font-size:.88rem;color:var(--text-muted)">¿Querés mover este enfrentamiento a la Papelera de respaldo? Podrás restaurarlo en cualquier momento.</p>
+    <button class="btn-secondary" style="width:100%" onclick="confirmMoveToTrashStep2('${matchId}')">Continuar</button>
+  `);
+}
+
+function confirmMoveToTrashStep2(matchId) {
+  openSheet(`
+    <div class="sheet-header">
+      <div class="sheet-title">Confirmación final</div>
+      <button class="icon-btn" onclick="closeSheet()">✕</button>
+    </div>
+    <p style="font-size:.88rem;color:var(--text-muted)">El enfrentamiento saldrá del historial y estadísticas, pero permanecerá guardado para siempre en la Papelera.</p>
+    <button class="btn-primary" style="background:var(--danger)" onclick="moveMatchToTrash('${matchId}')">Sí, mover a la Papelera</button>
+  `);
+}
+
+async function moveMatchToTrash(matchId) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m) return;
+  m.deleted = true;
+  m.deletedAt = Date.now();
+  m.updatedAt = Date.now();
+  closeSheet();
+  closeDetailScreen();
+  if (activeLiveMatchId === matchId) closeLiveMatch();
+  await persistLocalDB({ matchId: m.id });
+  renderCurrentView();
+  showToast('Movido a la Papelera de respaldo');
+}
+
+async function restoreMatchFromTrash(matchId) {
+  const m = dbState.matches.find(x => x.id === matchId);
+  if (!m) return;
+  m.deleted = false;
+  m.deletedAt = null;
+  m.updatedAt = Date.now();
+  await persistLocalDB({ matchId: m.id });
+  renderSettings();
+  renderCurrentView();
+  showToast('Enfrentamiento restaurado');
+}
+
+// ============================================================================
+// 11. AJUSTES (6 DISEÑOS DE RAÍZ + 6 MODOS DE LECTURA + 8 PALETAS + MODOS)
+// ============================================================================
+function openSettings() {
+  document.getElementById('settingsScreen').classList.add('open');
+  renderSettings();
+}
+function closeSettings() {
+  document.getElementById('settingsScreen').classList.remove('open');
+  renderCurrentView();
+}
+
+function setPref(k, v) {
+  prefs[k] = v;
+  savePrefs();
+  renderSettings();
+}
+
+function renderSettings() {
+  const el = document.getElementById('settingsScreen');
+
+  const uiDesigns = [
+    { id: 'modern', name: 'Moderno Android', desc: 'Material 3 clásico con profundidad' },
+    { id: 'grandmaster', name: 'Grandmaster Club', desc: 'Editorial de lujo, serif y oro' },
+    { id: 'broadcast', name: 'Broadcast FIDE', desc: 'Marcador TV + dock flotante' },
+    { id: 'swiss', name: 'Swiss Pro', desc: 'Grilla suiza nítida sin sombras' },
+    { id: 'neotactical', name: 'Neo-Táctico', desc: 'Cristal translúcido y brillo' },
+    { id: 'bento', name: 'Bento Minimal', desc: 'Superficies suaves y píldoras' }
+  ];
+
+  const densities = [
+    { id: 'comfortable', name: 'Cómodo', desc: 'Espaciado amplio estándar' },
+    { id: 'compact', name: 'Compacto Pro', desc: 'Más datos visibles por pantalla' },
+    { id: 'ultracompact', name: 'Ultra Compacto', desc: 'Lista densa y números tabulares' },
+    { id: 'clear', name: 'Lectura Clara', desc: 'Alto contraste y texto nítido' },
+    { id: 'tactical', name: 'Tablero Táctico', desc: 'Números tipo reloj digital' },
+    { id: 'zen', name: 'Minimalista Zen', desc: 'Sin ruido ni etiquetas extra' }
+  ];
+
+  const themes = [
+    { id: 'obsidian', name: 'Obsidiana', col: '#192030' },
+    { id: 'ivory', name: 'Claro Marfil', col: '#f3f5f9' },
+    { id: 'walnut', name: 'Madera Clásica', col: '#5c4028' },
+    { id: 'emerald', name: 'Esmeralda Torneo', col: '#10b981' },
+    { id: 'royal', name: 'Medianoche Real', col: '#1d2b4e' },
+    { id: 'amoled', name: 'AMOLED Puro', col: '#000000' },
+    { id: 'nordic', name: 'Pizarra Nórdica', col: '#38bdf8' },
+    { id: 'burgundy', name: 'Borgoña GM', col: '#f43f5e' }
+  ];
+
+  const bgs = [
+    { id: 'chess-pieces', name: '♘ Piezas flotantes' },
+    { id: 'chessboard-wave', name: '🏁 Tablero ondulante' },
+    { id: 'knight-tour', name: '🧭 Recorrido Caballo' },
+    { id: 'checkmate-sparks', name: '✨ Chispas de Jaque' },
+    { id: 'constellation', name: '🌌 Constelación' },
+    { id: 'aurora', name: '🌈 Aurora Torneo' },
+    { id: 'none', name: '⬜ Ninguno' }
+  ];
+
+  const anims = [
+    { id: 'slide', name: 'Deslizar suave' },
+    { id: 'fade', name: 'Fundido sereno' },
+    { id: 'flip', name: 'Volteo 3D' },
+    { id: 'zoom', name: 'Zoom suave' },
+    { id: 'cube', name: 'Giro de tablero' },
+    { id: 'none', name: 'Sin animación' }
+  ];
+
+  const trash = getDeletedMatches();
+  const edActive = isEditorUnlocked();
+  const edSec = edActive ? Math.ceil((editorUnlockedUntil - Date.now()) / 1000) : 0;
+
+  el.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" onclick="closeSettings()">‹</button>
+      <div style="font-weight:800">Ajustes</div>
+      <div style="width:38px"></div>
+    </div>
+
+    <div style="padding:16px;max-width:560px;margin:0 auto;width:100%">
+      <div class="section-title"><span>Perfiles y colores</span></div>
+      <div class="card">
+        ${['enzo', 'christian'].map(p => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;${p==='enzo'?'border-bottom:1px solid var(--border);margin-bottom:8px':''}">
+            <div style="display:flex;align-items:center;gap:10px">
+              ${renderAvatar(p, 'avatar-sm')}
+              <div>
+                <strong>${esc(dbState.profiles[p].name)}</strong>
+                <div style="font-size:.74rem;color:var(--text-muted)">Color y foto de perfil</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <input type="color" value="${dbState.profiles[p].color}" onchange="updateProfileColor('${p}', this.value)" style="width:36px;height:36px;border:none;background:none;cursor:pointer" />
+              <label class="btn-secondary" style="padding:7px 10px;font-size:.76rem">
+                📷 Foto
+                <input type="file" accept="image/*" style="display:none" onchange="uploadAvatar('${p}', this)" />
+              </label>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section-title"><span>Diseño general de interfaz</span></div>
+      <div class="card">
+        <div class="option-grid">
+          ${uiDesigns.map(d => `
+            <button class="opt-tile col ${prefs.uiDesign === d.id ? 'active' : ''}" onclick="setPref('uiDesign','${d.id}')">
+              <span>${d.name}</span>
+              <span class="opt-desc">${d.desc}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section-title"><span>Modo visual y lectura (compactos)</span></div>
+      <div class="card">
+        <div class="option-grid">
+          ${densities.map(d => `
+            <button class="opt-tile col ${prefs.density === d.id ? 'active' : ''}" onclick="setPref('density','${d.id}')">
+              <span>${d.name}</span>
+              <span class="opt-desc">${d.desc}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section-title"><span>Paleta de color y fondo animado</span></div>
+      <div class="card">
+        <div class="option-grid">
+          ${themes.map(t => `
+            <button class="opt-tile ${prefs.theme === t.id ? 'active' : ''}" onclick="setPref('theme','${t.id}')">
+              <span class="swatch" style="background:${t.col}"></span>
+              <span>${t.name}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <label class="field-label" style="margin-top:14px">Fondo animado</label>
+        <div class="option-grid">
+          ${bgs.map(b => `
+            <button class="opt-tile ${prefs.bgEffect === b.id ? 'active' : ''}" onclick="setPref('bgEffect','${b.id}')">${b.name}</button>
+          `).join('')}
+        </div>
+
+        <label class="field-label" style="margin-top:14px">Acabado de tarjetas</label>
+        <div class="option-grid" style="grid-template-columns:repeat(3,1fr)">
+          ${[['elevated','Elevadas'],['glass','Cristal'],['outlined','Contorno']].map(([id,nm]) =>
+            `<button class="opt-tile ${prefs.cardStyle===id?'active':''}" style="justify-content:center" onclick="setPref('cardStyle','${id}')">${nm}</button>`
+          ).join('')}
+        </div>
+      </div>
+
+      <div class="section-title"><span>Animación del histórico del inicio</span></div>
+      <div class="card">
+        <div class="option-grid">
+          ${anims.map(a => `
+            <button class="opt-tile ${prefs.carouselAnim === a.id ? 'active' : ''}" onclick="setPref('carouselAnim','${a.id}')">${a.name}</button>
+          `).join('')}
+        </div>
+        <label class="field-label" style="margin-top:12px">Velocidad del ciclo</label>
+        <select onchange="setPref('carouselSpeed',Number(this.value))">
+          <option value="4000" ${prefs.carouselSpeed===4000?'selected':''}>Cada 4 segundos</option>
+          <option value="6000" ${prefs.carouselSpeed===6000?'selected':''}>Cada 6 segundos (recomendado)</option>
+          <option value="8000" ${prefs.carouselSpeed===8000?'selected':''}>Cada 8 segundos</option>
+          <option value="12000" ${prefs.carouselSpeed===12000?'selected':''}>Cada 12 segundos</option>
+          <option value="0" ${prefs.carouselSpeed===0?'selected':''}>Manual (sin cambio automático)</option>
+        </select>
+      </div>
+
+      <div class="section-title"><span>Modos de juego (Archivar / Desarchivar)</span></div>
+      <div class="card">
+        ${dbState.modes.length ? dbState.modes.map(m => `
+          <div class="champ-row" style="cursor:default">
+            <div>
+              <strong>${esc(m.name)}</strong> <span class="badge">${m.minutes}+${m.increment}</span>
+              <div style="font-size:.73rem;color:var(--text-muted)">${m.archived ? 'Archivado (oculto en Inicio)' : 'Activo en Inicio'}</div>
+            </div>
+            <button class="btn-secondary" style="padding:6px 10px;font-size:.75rem" onclick="toggleArchiveMode('${m.id}', false)">
+              ${m.archived ? 'Desarchivar' : 'Archivar'}
+            </button>
+          </div>
+        `).join('') : `<div style="font-size:.82rem;color:var(--text-muted)">Todavía no creaste modos de juego.</div>`}
+      </div>
+
+      <div class="section-title"><span>Google Drive (Respaldo 100 años)</span></div>
+      <div class="card">
+        <label class="field-label" style="margin-top:0">URL de Google Apps Script</label>
+        <input id="cfgDriveUrl" type="url" value="${esc(prefs.driveUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
+        <label class="field-label">Clave privada (opcional, si configuraste SYNC_SECRET)</label>
+        <input id="cfgDriveToken" type="password" value="${esc(prefs.driveToken)}" placeholder="Dejar vacío si no usás clave" />
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn-primary" style="padding:11px" onclick="saveDriveConfig()">Guardar y sincronizar</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn-secondary" style="flex:1;padding:10px 8px;font-size:.8rem" onclick="exportBackupJSON()">⬇ Exportar</button>
+          <button class="btn-secondary" style="flex:1;padding:10px 8px;font-size:.8rem" onclick="copyBackupJSON()">📋 Copiar JSON</button>
+          <label class="btn-secondary" style="flex:1;padding:10px 8px;font-size:.8rem">
+            ⬆ Importar
+            <input type="file" accept=".json" style="display:none" onchange="importBackupJSON(this)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="section-title"><span>Permisos y Papelera de respaldo</span></div>
+      <div class="card">
+        <button class="btn-editor-subtle" onclick="openEditorUnlockFlow()">
+          <span>🔒 Modo editor</span>
+          <span id="editorCountdownLbl" style="font-size:.76rem">${edActive ? `Activo (${Math.floor(edSec/60)}:${pad2(edSec%60)})` : 'Inactivo'}</span>
+        </button>
+
+        <div style="margin-top:14px;font-size:.82rem;font-weight:700;color:var(--text-muted)">
+          Papelera de respaldo (${trash.length})
+        </div>
+        ${trash.length ? trash.map(m => `
+          <div class="champ-row" style="margin-top:8px;cursor:default">
+            <div>
+              <strong>${esc(getModeById(m.modeId).name)} · ${formatShortDate(m.createdAt)}</strong>
+              <div style="font-size:.74rem;color:var(--text-muted)">${getScore(m).enzo}-${getScore(m).christian}</div>
+            </div>
+            <button class="btn-secondary" style="padding:6px 10px;font-size:.76rem" onclick="restoreMatchFromTrash('${m.id}')">Restaurar</button>
+          </div>
+        `).join('') : `<div style="font-size:.8rem;color:var(--text-muted);margin-top:6px">La papelera está vacía. Los elementos movidos aquí nunca se borran definitivamente.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+async function updateProfileColor(player, color) {
+  dbState.profiles[player].color = color;
+  dbState.profiles[player].updatedAt = Date.now();
+  applyProfileColors();
+  await persistLocalDB({ meta: true });
+  renderSettings();
+}
+
+function uploadAvatar(player, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      const size = 180;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const dataUrl = c.toDataURL('image/jpeg', 0.8);
+      dbState.avatars[player] = { data: dataUrl, updatedAt: Date.now() };
+      await persistLocalDB({ avatars: true, forceAvatars: true });
+      renderSettings();
+      showToast('Foto de perfil actualizada');
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+async function saveDriveConfig() {
+  prefs.driveUrl = document.getElementById('cfgDriveUrl').value.trim();
+  prefs.driveToken = document.getElementById('cfgDriveToken').value.trim();
+  savePrefs();
+  updateSyncPill();
+  if (prefs.driveUrl) {
+    await syncWithDrive(true, true);
+  } else {
+    showToast('Modo local guardado');
+  }
+}
+
+function buildBackupJSONString() {
+  return JSON.stringify({
+    schemaVersion: SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    modes: dbState.modes,
+    profiles: dbState.profiles,
+    avatars: dbState.avatars,
+    matches: dbState.matches
+  }, null, 2);
+}
+
+async function exportBackupJSON() {
+  const jsonStr = buildBackupJSONString();
+  const fname = `EnzoVsChristian_Backup_${toLocalDateStr(Date.now())}.json`;
+  const blob = new Blob([jsonStr], { type: 'application/json' });
+  // En Android WebView / Capacitor, Web Share API permite guardar o compartir el archivo nativamente
+  try {
+    if (navigator.share && navigator.canShare) {
+      const f = new File([blob], fname, { type: 'application/json' });
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ title: fname, files: [f] });
+        showToast('Respaldo compartido/guardado');
+        return;
+      }
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  try {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('Respaldo JSON descargado');
+  } catch (_) {
+    await copyBackupJSON();
+  }
+}
+
+async function copyBackupJSON() {
+  const jsonStr = buildBackupJSONString();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(jsonStr);
+      showToast('Respaldo JSON copiado al portapapeles');
+      return;
+    }
+  } catch (_) {}
+  const ta = document.createElement('textarea');
+  ta.value = jsonStr;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  showToast('Respaldo JSON copiado al portapapeles');
+}
+
+function importBackupJSON(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || !Array.isArray(parsed.matches)) throw new Error('Formato inválido');
+      mergeRemoteIntoLocal(parsed);
+      dbState.matches.forEach(m => {
+        if (!dbState.dirtyMatchIds.includes(m.id)) dbState.dirtyMatchIds.push(m.id);
+      });
+      await persistLocalDB({ meta: true, avatars: true, forceAvatars: true });
+      renderSettings();
+      renderCurrentView();
+      showToast(`Fusionados ${parsed.matches.length} enfrentamientos sin pérdida`);
+    } catch (err) {
+      showToast('Error al importar JSON: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+// ============================================================================
+// 12. DESLIZAMIENTO IZQUIERDA / DERECHA ENTRE MENÚS
+// ============================================================================
+function initTabSwipe() {
+  const tabs = ['home', 'history', 'stats'];
+  let sx = 0, sy = 0, blocked = false;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) { blocked = true; return; }
+    if (document.querySelector('.full-screen-modal.open, .overlay.open, .victory-overlay.open, .annual-overlay.open')) { blocked = true; return; }
+    if (e.target.closest('[data-no-tab-swipe="true"], input, select, textarea')) { blocked = true; return; }
+    blocked = false;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    if (blocked) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 68 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+      const idx = tabs.indexOf(activeTab);
+      if (dx < 0 && idx < tabs.length - 1) switchTab(tabs[idx + 1]);
+      else if (dx > 0 && idx > 0) switchTab(tabs[idx - 1]);
+    }
+  }, { passive: true });
+}
+
+// ============================================================================
+// 13. ARRANQUE Y HOOKS DE SEGURIDAD
+// ============================================================================
+async function boot() {
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().catch(() => {});
+  }
+  loadPrefs();
+  await loadLocalDB();
+  BgEngine.init();
+  initTabSwipe();
+  updateSyncPill();
+  renderCurrentView();
+  setTimeout(checkAndShowAnnualStarPopup, 450);
+
+  if (prefs.driveUrl) syncWithDrive(false, false);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopCarouselTimer();
+      if (prefs.driveUrl && (dbState.dirtyMeta || dbState.dirtyAvatars || dbState.dirtyMatchIds.length)) {
+        syncWithDrive(false, false);
+      }
+    } else {
+      BgEngine.restart();
+      if (activeTab === 'home') startCarouselTimer();
+      if (prefs.driveUrl) syncWithDrive(false, false);
+    }
+  });
+
+  window.addEventListener('online', () => {
+    if (prefs.driveUrl) syncWithDrive(false, false);
+  });
+
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+    window.Capacitor.Plugins.App.addListener('backButton', () => {
+      if (document.getElementById('annualOverlay').classList.contains('open')) { const s = currentAnnualPopupState; return dismissAnnualStarPopup(s ? s.year : 0, s ? s.isPreview : true); }
+      if (document.getElementById('victoryOverlay').classList.contains('open')) return closeVictoryPopup();
+      if (document.getElementById('sheetOverlay').classList.contains('open')) return closeSheet();
+      if (document.getElementById('detailScreen').classList.contains('open')) return closeDetailScreen();
+      if (document.getElementById('settingsScreen').classList.contains('open')) return closeSettings();
+      if (document.getElementById('liveScreen').classList.contains('open')) return closeLiveMatch();
+      if (activeTab !== 'home') return switchTab('home');
+      window.Capacitor.Plugins.App.exitApp();
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+
+  </script>
+</body>
+</html>
